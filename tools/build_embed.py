@@ -24,12 +24,18 @@ var f=document.createElement('link');f.rel='stylesheet';f.href='https://fonts.go
 var st=document.createElement('style');st.textContent={json.dumps(css)};h.appendChild(st);
 var root=document.getElementById('sm-app')||(function(){{var d=document.createElement('div');d.id='sm-app';document.body.appendChild(d);return d}})();
 root.innerHTML={json.dumps(html)};
-var d=document.createElement('script');d.src=B+'data.cdn.js';
+var d=document.createElement('script');d.src=B+'data.cdn.js?t='+(window.__smv||'');
 d.onload=function(){{var m=document.createElement('script');m.text={json.dumps(js)};document.body.appendChild(m);}};
 document.body.appendChild(d);
 }})();
 """
-open(SRC+'embed.js','w').write(emb)
+open(SRC+'app.js','w').write(emb)
+# embed.js is a tiny loader: browsers keep it for days, so it only fetches app.js with a 10-minute cache-buster
+open(SRC+'embed.js','w').write('''/* Swiss Medica quiz landing loader. The landing itself is app.js. */
+(function(){if(window.__smq)return;var v=Math.floor(Date.now()/600000);window.__smv=v;
+var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/mariiafedorova2026/swissmedica@main/app.js?t='+v;
+(document.head||document.documentElement).appendChild(s);})();
+''')
 open(SRC+'data.cdn.js','w').write(data)
 # test page using the embed exactly as Tilda will
 open(SRC+'tilda-test.html','w').write('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tilda embed test</title></head><body><div id="sm-app"></div><script src="embed.js"></script></body></html>')
