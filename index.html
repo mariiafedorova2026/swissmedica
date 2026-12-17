@@ -740,7 +740,7 @@ const SLOTS=["09:00","10:00","11:30","13:00","14:30","16:00"];
 /* Live doctors' availability (Google Apps Script web app). Empty = demo slots. */
 const CAL_API="";
 const CAL={state:"idle",slots:[]};
-function loadCal(){if(!CAL_API||CAL.state!=="idle")return;CAL.state="loading";fetch(CAL_API+"?action=slots").then(r=>r.json()).then(j=>{CAL.slots=(j&&j.ok&&j.slots)||[];CAL.state=j&&j.ok?"ok":"err";if(st.view==="book")render()}).catch(()=>{CAL.state="err";if(st.view==="book")render()})}
+function loadCal(){if(!CAL_API||CAL.state!=="idle")return;CAL.state="loading";fetch(CAL_API+"?action=slots").then(r=>r.json()).then(j=>{CAL.slots=((j&&j.ok&&j.slots)||[]).filter(x=>{const h=new Date(x).getHours();return h>=8&&h<=20});CAL.state=j&&j.ok?"ok":"err";if(st.view==="book")render()}).catch(()=>{CAL.state="err";if(st.view==="book")render()})}
 const ymd=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
 const hm=iso=>new Date(iso).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
 function liveSlots(dayIdx){const k=ymd(days()[dayIdx]);return CAL.slots.filter(x=>ymd(new Date(x))===k)}
@@ -798,7 +798,7 @@ function booking(){
     const live=CAL_API&&CAL.state==="ok";
     if(CAL_API&&CAL.state!=="ok"){loadCal();if(CAL.state==="loading"||CAL.state==="idle"){h+=`<p class="lead">Loading available times…</p></div>`;return h}}
     h += `    <div class="days">${ds.map((x,i)=>{const we=live?!liveSlots(i).length:(x.getDay()===0||x.getDay()===6);return `<button class="day" ${we?"disabled":""} aria-pressed="${st.day===i}" data-day="${i}"><small>${x.toLocaleDateString("en-GB",{weekday:"short"})}</small><b>${x.getDate()}</b><small>${x.toLocaleDateString("en-GB",{month:"short"})}</small></button>`}).join("")}</div>`;
-    if(st.day>=0) h += `<p class="small">Times shown in your time zone</p><div class="slots">${(live?liveSlots(st.day).map(iso=>[iso,hm(iso)]):SLOTS.map(x=>[x,x])).map(([v,l])=>`<button class="slot" aria-pressed="${st.slot===v}" data-slot="${v}">${l}</button>`).join("")}</div>`;
+    if(st.day>=0) h += `<p class="small">Times shown in your time zone${(()=>{try{return " ("+Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g," ")+")"}catch(e){return ""}})()}</p><div class="slots">${(live?liveSlots(st.day).map(iso=>[iso,hm(iso)]):SLOTS.map(x=>[x,x])).map(([v,l])=>`<button class="slot" aria-pressed="${st.slot===v}" data-slot="${v}">${l}</button>`).join("")}</div>`;
     h += `</div><div class="next"><button class="btn" data-go="medical" ${st.slot?"":"disabled"}>Continue</button></div>`;
   } else {
     const grp=(k,label,opts)=>`<p style="font-weight:700;margin:18px 0 0">${label}</p><div class="chips" style="margin-top:8px">${opts.map(o=>`<button class="chip" aria-pressed="${st.cb[k]===o}" data-cb="${k}" data-v="${o}">${o}</button>`).join("")}</div>`;
@@ -934,7 +934,7 @@ app.addEventListener("input",e=>{
   if(e.target.id==="cfind"){st.cq=e.target.value;$("#cul").innerHTML=clist();return}
   const c=e.target.dataset.cond;if(c){const raw=e.target.value.trim(),hit=[...document.querySelectorAll("#condlist option")].find(o=>o.value.toLowerCase()===raw.toLowerCase());if(hit){const lv=hit.value.toLowerCase(),m=SEARCHMAP.find(([kw])=>lv.includes(kw));if(m){startQuiz(m[1],m[2]);return}st.cond=hit.value;st.prev="intro";go("intro");return}const v=raw.toLowerCase();$("#nm-"+c).hidden=v.length<3||["cerebral","als","alzheimer","lupus","crohn","diabet","copd","dystroph","ataxia","retinitis","autis","sclerosis","parkinson","stroke","spinal","neuropath","arthritis"].some(k=>v.includes(k)||k.includes(v))}
 });
-app.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="fMed")go("contact");if(e.target.id==="fContact"){if(CAL_API&&st.slot.includes("T")){fetch(CAL_API+"?action=hold&start="+encodeURIComponent(st.slot)+"&condition="+encodeURIComponent(CN?CN():"")).catch(()=>{});CAL.state="idle"}go("done")}});
+app.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="fMed")go("contact");if(e.target.id==="fContact")go("done")});
 $("#goHome").onclick=()=>go("home");
 const setHH=()=>{const hd=document.querySelector(".head");if(hd)document.documentElement.style.setProperty("--hh",hd.offsetHeight+"px")};addEventListener("resize",setHH);addEventListener("load",setHH);setTimeout(setHH,300);
 const fitLoc=()=>{const img=document.querySelector(".logo img"),loc=document.querySelector(".hloc");if(!img||!loc)return;loc.style.width="auto";loc.style.fontSize="10px";const W=loc.scrollWidth;img.style.height="auto";img.style.width=W+"px";loc.style.width=W+"px"};
