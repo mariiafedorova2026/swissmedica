@@ -738,7 +738,7 @@ function quiz(){
 function days(){const out=[];const d=new Date();for(let i=1;i<=14;i++){const x=new Date(d);x.setDate(d.getDate()+i);out.push(x)}return out}
 const SLOTS=["09:00","10:00","11:30","13:00","14:30","16:00"];
 /* Live doctors' availability (Google Apps Script web app). Empty = demo slots. */
-const CAL_API="";
+const CAL_API="https://script.google.com/macros/s/AKfycbxu28yLZ3T1tbT01Jh3JkahjcB0pes1J-A6Mn4rnAZa4Tm2Y5WnMOt9uq1CZWtjnP9f/exec";
 const CAL={state:"idle",slots:[]};
 function loadCal(){if(!CAL_API||CAL.state!=="idle")return;CAL.state="loading";fetch(CAL_API+"?action=slots").then(r=>r.json()).then(j=>{CAL.slots=(j&&j.ok&&j.slots)||[];CAL.state=j&&j.ok?"ok":"err";if(st.view==="book")render()}).catch(()=>{CAL.state="err";if(st.view==="book")render()})}
 const ymd=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
