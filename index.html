@@ -19,6 +19,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 h1,h2,h3{margin:0;line-height:1.12;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* in-page video player */
+.vmod{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:16px}
+.vbox{position:relative;width:min(400px,100%);height:min(720px,calc(100vh - 80px));background:#fff;border-radius:14px;overflow:hidden}
+.vbox.yt{width:min(960px,100%);height:auto;aspect-ratio:16/9;background:#000}
+.vbox iframe{width:100%;height:100%;border:0;display:block}
+.vx{position:absolute;top:-44px;right:0;width:36px;height:36px;border-radius:50%;border:0;background:#fff;font-size:22px;line-height:36px;cursor:pointer;color:#111}
+.vext{position:absolute;left:0;right:0;bottom:-30px;text-align:center;font-size:13px}
+.vext a{color:#fff}
+.vwrap{position:relative;width:min(400px,100%)}
+.vwrap.yt{width:min(960px,100%)}
 </style>
 </head><body>
 
@@ -534,7 +545,7 @@ details.faq p,.steps span,.dots li{font-size:16px;line-height:1.5}
 .mstrip::-webkit-scrollbar{display:none}
 .mt{position:relative;flex:none;border-radius:14px;overflow:hidden;background:#222 center/cover;text-decoration:none}
 .mt.ig{width:120px;height:213px}
-.mt.yt{width:240px;height:135px;background:linear-gradient(135deg,#2a2a2a,#555)}
+.mt.yt{width:240px;height:135px;background:#2a2a2a center/cover}
 .mt .mplay{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.9)}
 .mt .mplay::after{content:"";position:absolute;left:17px;top:13px;border-style:solid;border-width:9px 0 9px 14px;border-color:transparent transparent transparent var(--red)}
 .mt .mtl{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:99px}
@@ -854,7 +865,7 @@ function pcard(id){
   const o=document.createElement("div");o.className="lib";
   const STS={R:"Results reported",E:"Early stage"};
   const tiles=[...c.ig.map(x=>`<a class="mt ig" href="${esc(x.u)}" target="_blank" rel="noopener" style="${window.IGIMG&&IGIMG[x.u]?`background-image:url('${IGIMG[x.u]}')`:""}"><span class="mplay"></span><span class="mtl">Instagram</span></a>`),
-    ...c.v.map(u=>`<a class="mt yt" href="${esc(u)}" target="_blank" rel="noopener"><span class="mplay"></span><span class="mtl">YouTube</span></a>`)].join("");
+    ...c.v.map(u=>{const y=(u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/)||[])[1];return `<a class="mt yt" href="${esc(u)}" target="_blank" rel="noopener"${y?` style="background-image:url('https://i.ytimg.com/vi/${y}/hqdefault.jpg')"`:""}><span class="mplay"></span><span class="mtl">YouTube</span></a>`})].join("");
   const media=(tiles?`<div class="mstrip">${tiles}</div>`:"")+c.pdf.map(u=>`<a class="pmlink" href="${esc(u)}" target="_blank" rel="noopener"><span class="pmi">▤</span>Doctor's report (PDF)</a>`).join("");
   const quote=c.qt==="Quote"?`<figure class="pq"><blockquote>${esc(c.q)}</blockquote><figcaption>${c.qb&&c.qb!=="P"?esc(c.qb)+" of our patient":"Our patient"}</figcaption></figure>`:c.q?`<figure class="pq"><p class="qc-rl">${esc((c.q.match(/^(Reported[^:]*):/)||[,"Reported"])[1])}:</p><blockquote>${cardLine(c)}</blockquote></figure>`:"";
   o.innerHTML=`<div class="lframe"><div class="lhead"><button class="back" data-x aria-label="Back">←</button><b>Patient story</b></div><div class="lbody">
@@ -944,6 +955,27 @@ const HM=$("#hmenu"),BG=$("#burger");
 BG.onclick=e=>{e.stopPropagation();HM.hidden=!HM.hidden;BG.setAttribute("aria-expanded",!HM.hidden)};
 HM.onclick=e=>{const b=e.target.closest("[data-sec]");if(!b)return;e.stopPropagation();HM.hidden=true;BG.setAttribute("aria-expanded","false");if(st.view!=="home")go("home");requestAnimationFrame(()=>{const t=document.getElementById(b.dataset.sec);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})})};
 document.addEventListener("click",e=>{if(!HM.hidden&&!e.target.closest("#hmenu,#burger")){HM.hidden=true;BG.setAttribute("aria-expanded","false")}});
+
+/* open Instagram / YouTube inside the page */
+function vidSrc(u){
+  let m=u.match(/instagram\.com\/(?:p|reel|reels|tv)\/([\w-]+)/);
+  if(m) return {t:"ig",src:"https://www.instagram.com/p/"+m[1]+"/embed/"};
+  m=u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/);
+  if(m) return {t:"yt",src:"https://www.youtube.com/embed/"+m[1]+"?autoplay=1&rel=0&playsinline=1"};
+  return null;
+}
+function closeVid(){const v=document.querySelector(".vmod");if(v){v.remove();document.body.style.overflow=""}}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a.mt");
+  if(!a)return;
+  const v=vidSrc(a.href);if(!v)return;
+  e.preventDefault();e.stopPropagation();closeVid();
+  const d=document.createElement("div");d.className="vmod";
+  d.innerHTML=`<div class="vwrap ${v.t}"><button class="vx" type="button" aria-label="Close">×</button><div class="vbox ${v.t}"><iframe src="${v.src}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><div class="vext"><a href="${a.href}" target="_blank" rel="noopener">Open on ${v.t==="ig"?"Instagram":"YouTube"}</a></div></div>`;
+  d.addEventListener("click",ev=>{if(ev.target===d||ev.target.closest(".vx"))closeVid()});
+  (document.getElementById("sm-app")||document.body).appendChild(d);document.body.style.overflow="hidden";
+},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeVid()});
 render();
 }
 </script>
