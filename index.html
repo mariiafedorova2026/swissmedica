@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swiss Medica — Could stem cell therapy be an option for you?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm clinic, family-facing, no hype. IDEA: a conversation that opens the case library one question at a time.
+   PICTURE: the stories themselves (one placeholder patient, repeated) carry every screen. COLOUR/TYPE: startstemcells.com — Inter, red #F21940 on white, pink tints.
+   LAYOUT: one phone-width column (max 440px) centred on desktop; sticky CTA bar; quiz steps replace the page body. */
+.x{}
+:root{--pad:24px;color-scheme:light;--red:#F21940;--red-ink:#C4102F;--tint:rgba(242,25,64,.07);--tint2:rgba(242,25,64,.14);--line:#EEE;--ink:#111;--text:#333;--muted:#666;--soft:#8A8A8A;--bg:#fff;--alt:#F7F7F7;--sh:0 4px 24px rgba(0,0,0,.07);
+--ph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f6d9df'/%3E%3Cstop offset='1' stop-color='%23d9a7b3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='400' fill='url(%23g)'/%3E%3Ccircle cx='120' cy='150' r='46' fill='%23b77d8c'/%3E%3Cpath d='M40 400c0-90 36-170 80-170s80 80 80 170z' fill='%23b77d8c'/%3E%3Ccircle cx='205' cy='225' r='32' fill='%239c6070'/%3E%3Cpath d='M150 400c0-64 24-130 55-130s55 66 55 130z' fill='%239c6070'/%3E%3C/svg%3E")}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#ECECEC;color:var(--ink);font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{margin:0;line-height:1.12;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+
+<style>
+.phone{max-width:440px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.08);padding-bottom:96px}
+.proto-note{max-width:440px;margin:0 auto;background:#111;color:#fff;font-size:12px;padding:8px 16px;line-height:1.4}
+.head{position:sticky;top:0;z-index:20;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--pad);box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.logo{font-weight:900;font-size:17px;letter-spacing:-.02em;background:none;border:0;padding:0}
+.logo img{height:22px;width:auto;display:block}
+#headBook{white-space:nowrap}
+.hbtns{display:flex;align-items:center;gap:16px}
+.burger{flex:none;width:40px;height:40px;border:0;border-radius:10px;background:var(--alt);display:grid;place-items:center;padding:0}
+.burger svg{width:20px;height:20px;stroke:var(--ink);stroke-width:2;stroke-linecap:round;fill:none}
+.hmenu{position:absolute;left:0;right:0;top:100%;background:#fff;box-shadow:0 12px 24px rgba(0,0,0,.08);border-top:1px solid var(--line);padding:8px var(--pad) 16px}
+.hmenu[hidden]{display:none}
+.hmenu button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 0;font-size:16px;font-weight:600;color:var(--ink)}
+.hmenu button:last-child{border-bottom:0}
+[id^="s-"]{scroll-margin-top:80px}
+
+.chatbtn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:100px;background:#25D366;color:#fff;font-size:13px;font-weight:700;padding:8px 12px;min-height:36px}
+.chatbtn svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+.chatnote{position:fixed;left:50%;transform:translateX(-50%);top:70px;width:min(408px,calc(100% - 32px));background:#111;color:#fff;border-radius:12px;padding:14px 16px;font-size:14px;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.head a,.linkbtn{font-size:13px;font-weight:700;color:var(--red);background:none;border:0;padding:8px 0;text-decoration:none;min-height:44px}
+.sec{padding:32px var(--pad)}
+.sec.alt{background:var(--alt)}
+.label{font-size:12px;font-weight:700;color:var(--red);margin:0 0 8px}
+.sec h2,.reveal h2{font-size:22px}
+.sec h2+.lead,.sec h2+.small{margin-top:10px}
+.lead{color:var(--text);margin:10px 0 0;font-size:16px;line-height:1.5}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--red);color:#fff;border:0;border-radius:8px;padding:14px 20px;min-height:52px;font-size:15px;font-weight:700;transition:background .15s}
+.btn:hover{background:var(--red-ink)}
+.btn[disabled]{opacity:.35;cursor:default}
+.btn.ghost{background:#fff;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:0;border-radius:100px;padding:10px 16px;min-height:44px;font-size:15px;font-weight:600;background:var(--tint);color:var(--red);display:inline-flex;align-items:center;gap:6px}
+.chip:hover{background:var(--tint2)}
+.chip[aria-pressed=true]{background:var(--red);color:#fff}
+.chip.off{background:var(--alt);color:#B5B5B5;cursor:not-allowed}
+.chip.off small{font-size:11px;font-weight:600}
+.chip .n{font-size:12px;opacity:.75;font-weight:600}
+.small{font-size:14px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.field{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid #DDD;border-radius:8px;min-height:50px;background:#fff}
+textarea.field{resize:vertical;line-height:1.5}
+.field:focus{border-color:var(--red);outline:0}
+.ph{background:var(--ph) center/cover #e8c3cc;position:relative}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--red);background:var(--tint);border:.67px solid rgba(242,25,64,.22);border-radius:100px;padding:2px 9px;line-height:1.5}
+.ph-lbl{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:2px 6px}
+</style>
+
+<div class="phone">
+<header class="head">
+  <div class="brand"><button class="logo" id="goHome" type="button" aria-label="Swiss Medica home"><img src="logo.png" alt="Swiss Medica"></button><span class="hloc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>Belgrade, Serbia · Europe</span></div>
+  <div class="hbtns"><button class="linkbtn" id="headBook" type="button">Talk to a doctor</button><button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  <nav class="hmenu" id="hmenu" hidden><button type="button" data-sec="s-quiz">5-minute quiz</button><button type="button" data-sec="s-test">Testimonials</button><button type="button" data-sec="s-where">Where we are</button><button type="button" data-sec="s-faq">FAQ</button></nav>
+</header>
+<main id="app"></main>
+</div>
+
+<style>
+/* home */
+.hero{padding:24px var(--pad) 28px}
+.hero h1{font-size:32px}
+.answer2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.answer2 b{font-size:20px;font-weight:800;color:var(--red);letter-spacing:-.01em}
+.pickcard{position:relative;padding-top:30px!important}
+.pickcard h2{margin-top:0!important}
+.searchbox[hidden],.nomatch[hidden]{display:none!important}
+.qpill{position:absolute;top:0;left:16px;transform:translateY(-50%);white-space:nowrap;font-size:13px;font-weight:800;color:#fff;background:var(--red);border-radius:100px;padding:6px 16px;box-shadow:0 4px 12px rgba(242,25,64,.3)}
+.hero .sub{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.pick-sec{padding-top:24px}
+.pick-sec .pickcard{margin-top:0}
+.loc{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;font-size:13px;font-weight:700;color:var(--ink);background:var(--tint);border-radius:100px;padding:5px 12px 5px 8px}
+.loc svg{width:18px;height:18px;fill:var(--red)}
+.pickcard{margin-top:22px;background:#fff;border-radius:14px;box-shadow:var(--sh);padding:18px 16px}
+.pickcard h2{font-size:22px;letter-spacing:-.01em}
+.pkhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+.pkbadge{font-size:12px;font-weight:700;color:#fff;background:var(--red);border-radius:100px;padding:4px 10px}
+.pkmeta{font-size:12px;color:var(--muted);font-weight:600}
+.pkbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:14px 0 6px}
+.pkbar i{height:5px;border-radius:99px;background:var(--tint2)}
+.pkbar i.on{background:var(--red)}
+.pkstep{margin:0 0 16px;font-size:12px;font-weight:700;color:var(--red)}
+.notlisted{margin-top:14px}
+.searchbox{margin-top:12px;display:grid;gap:10px}
+.nomatch{background:var(--tint);border-radius:10px;padding:14px;font-size:14px;color:var(--text)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.nums div{background:#fff;border-radius:10px;padding:12px 10px;border:1px solid var(--line)}
+.nums b{display:block;font-size:20px;font-weight:800;line-height:1.2;color:var(--red)}
+.nums span{display:block;font-size:12px;color:var(--muted);line-height:1.35;margin-top:4px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.fact{background:#fff;border-radius:10px;box-shadow:var(--sh);padding:16px 14px}
+.fact b{display:block;font-size:24px;font-weight:900;line-height:1.15}
+.fact span{font-size:13px;color:var(--muted)}
+.circles{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 10px;margin-top:16px;scrollbar-width:none}
+.circles::-webkit-scrollbar{display:none}
+.circ{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;flex:0 0 76px;scroll-snap-align:start;border:0;background:none;padding:0;text-align:center;font-size:11px;color:var(--muted);line-height:1.3}
+.circ i{display:block;width:72px;height:72px;margin:0 auto 6px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#F21940,#ff8a5c)}
+.circ i u{display:block;width:100%;height:100%;border-radius:50%;border:3px solid #fff;background:var(--ph) center/cover}
+.circ.you i{background:var(--tint)}
+.circ.you i u{background:#fff;display:grid;place-items:center;color:var(--red);font-size:28px;font-weight:800;text-decoration:none}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;counter-increment:s}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps b{display:block}
+.steps span{font-size:14px;color:var(--text)}
+.tour{display:block;position:relative;aspect-ratio:16/9;margin-top:16px;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#2b2b2b,#555);box-shadow:var(--sh);text-decoration:none}
+.tour .tplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center}
+.tour .tplay::after{content:"";border-left:18px solid var(--red);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.tour .tcap{position:absolute;left:14px;bottom:12px;color:#fff;font-weight:700;font-size:15px}
+.amen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.amen.safe{grid-template-columns:minmax(0,1fr)}
+.amen.safe .am{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center}
+.amen.safe .ai{grid-row:span 2}
+.am{background:#fff;border-radius:12px;box-shadow:var(--sh);padding:14px 12px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line)}
+.am .ai{width:44px;height:44px;border-radius:12px;background:var(--tint);color:var(--red);display:grid;place-items:center}
+.am svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.am b{font-size:15px;line-height:1.25}
+.am span:last-child{font-size:13px;color:var(--muted);line-height:1.4}
+.flights{margin:16px 0 0;padding:0;list-style:none;background:#fff;border-radius:12px;box-shadow:var(--sh)}
+.flights li{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line);font-size:15px}
+.flights li:first-child{border-top:0}
+.flights b{white-space:nowrap}
+.dots{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.dots li{position:relative;padding-left:18px;font-size:15px;color:var(--text)}
+.dots li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--red)}
+details.faq{border-top:1px solid var(--line)}
+details.faq summary{cursor:pointer;padding:14px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:44px}
+details.faq summary::after{content:"+";color:var(--red);font-weight:800}
+details.faq[open] summary::after{content:"–"}
+details.faq p{margin:0 0 14px;font-size:15px;color:var(--text)}
+.dfoot{background:#111;color:#BDBDBD;padding:28px var(--pad) 120px;font-size:12px;line-height:1.55;margin-top:8px}
+.dfoot p{margin:0 0 10px}
+.dfoot nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 14px;padding-top:16px;border-top:1px solid #333}
+.dfoot a{color:#fff;font-weight:600;font-size:13px;text-decoration:none}
+.dfoot a:hover{text-decoration:underline}
+.dfoot .copy{color:#8A8A8A;margin:0}
+.foot{padding:24px 20px 8px;font-size:12px;color:var(--soft);line-height:1.5}
+.sticky{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(440px,100%);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);box-shadow:0 -4px 20px rgba(0,0,0,.08);z-index:25}
+</style>
+
+<style>
+/* quiz */
+.qtop{padding:14px var(--pad) 0;display:flex;align-items:center;gap:12px}
+.qhead{position:sticky;top:var(--hh,76px);z-index:15;background:#fff;padding:6px 0 12px;box-shadow:0 6px 10px -8px rgba(0,0,0,.08)}
+.qhead .qtop{padding-top:6px;align-items:center}
+.pcol{flex:1;min-width:0;position:relative;display:flex;align-items:center}
+.pcol .prog{flex:1}
+.qhead .back{flex:none}
+.qq{position:absolute;left:0;right:0;bottom:100%;margin:0 0 7px;white-space:nowrap;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1.3;color:var(--red);display:flex;align-items:center;gap:6px}
+.qq-a{flex:none;width:14px;height:14px;border-radius:50%;background:#1E9E57;color:#fff;font-size:9px;font-weight:900;display:grid;place-items:center}
+.qq.ok{color:#1E9E57}
+.qq.warn{color:#B07D00}
+.qq-a.warn{background:#D99A00;font-style:italic;font-family:Georgia,serif}
+
+.back{border:0;background:var(--tint);color:var(--red);width:44px;height:44px;border-radius:50%;font-size:18px;font-weight:800;flex:none}
+.back:hover{background:var(--tint2)}
+.prog{flex:1;height:6px;border-radius:99px;background:var(--tint);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .3s}
+.stepn{font-size:12px;color:var(--soft);font-weight:600;white-space:nowrap}
+.q{padding:22px var(--pad) 8px}
+.q h1{font-size:26px}
+.reveal{margin:22px var(--pad) 0;padding-top:22px;border-top:1px solid var(--line);animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.reveal h2{font-size:22px;margin-top:22px}
+.big{font-size:44px;font-weight:900;color:var(--red);line-height:1;letter-spacing:-.03em}
+.mosaic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:16px;border-radius:12px;overflow:hidden}
+.mosaic div{aspect-ratio:3/4}
+.mosaic .more{display:grid;place-items:center;background:var(--red);color:#fff;font-weight:800;font-size:14px;text-align:center;line-height:1.1}
+.bars{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:baseline}
+.bar b{font-size:15px;font-weight:600}
+.bar span{font-size:14px;font-weight:800;white-space:nowrap}
+.bar .tr{grid-column:1/-1;height:6px;border-radius:99px;background:var(--tint);overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--red);border-radius:99px}
+.cards{display:grid;gap:14px;margin-top:16px}
+.card{background:#fff;border-radius:12px;box-shadow:var(--sh);overflow:hidden;display:grid;grid-template-columns:104px minmax(0,1fr)}
+.card .ph{min-height:150px}
+.card .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center}
+.card .play::after{content:"";border-left:12px solid var(--red);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.card .cb{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.card .who{font-size:13px;color:var(--muted);margin:0}
+.card q{font-weight:800;font-size:15px;line-height:1.3;quotes:"“" "”"}
+.card .tags{display:flex;flex-wrap:wrap;gap:5px}
+.showall{margin-top:14px}
+.count-note{font-size:13px;color:var(--soft);text-align:center;margin:8px 0 0}
+.acc{display:grid;gap:10px;margin-top:18px}
+.accit{background:#fff;border-radius:12px;box-shadow:var(--sh);border:1.5px solid transparent;overflow:hidden}
+.accit.open{border-color:var(--red)}
+.accq{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;background:none;padding:16px;min-height:56px;text-align:left;font-weight:700;font-size:16px}
+.accq span{color:var(--red);font-size:22px;font-weight:800;line-height:1}
+.acca{padding:0 16px 16px;animation:up .25s ease}
+.acca p{font-size:15px;color:var(--text);margin:0 0 8px}
+.pbox{margin:20px calc(-1*var(--pad)) 0;background:var(--tint);padding:16px var(--pad);display:grid;gap:12px}
+.pinfo{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.pinfo h3{font-size:16px;font-weight:700;margin:0 0 8px;color:var(--ink)}
+.pinfo p{font-size:14px;line-height:1.5;color:var(--text);margin:0 0 8px}
+.pinfo p:last-child{margin-bottom:0}
+.pinfo p.fn{font-size:12px;color:var(--soft)}
+.answer{background:#fff;border-radius:12px;box-shadow:var(--sh);padding:16px;margin-top:12px}
+.answer h3{font-size:17px}
+.answer p{font-size:15px;color:var(--text);margin:8px 0 0}
+.fn{font-size:12px;color:var(--soft);margin-top:8px}
+.next{padding:24px var(--pad) 8px}
+.nexthint{margin:24px var(--pad) 0;background:var(--tint);border-radius:12px;padding:14px 16px;font-size:15px;color:var(--text);display:grid;gap:2px}
+.nexthint b{font-size:12px;color:var(--red)}
+.nexthint+.next{padding-top:12px}
+.route{background:linear-gradient(135deg,#fff,#FFF5F7);border-radius:14px;box-shadow:var(--sh);padding:18px;margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;text-align:center}
+.route b{display:block;font-size:15px}
+.route small{color:var(--muted);font-size:12px}
+.route .ln{height:2px;width:48px;background:repeating-linear-gradient(90deg,var(--red) 0 6px,transparent 6px 10px);position:relative}
+.route .ln::after{content:"✈";position:absolute;left:50%;top:-12px;transform:translateX(-50%);color:var(--red);font-size:16px}
+.choice{display:grid;gap:10px;margin-top:18px}
+.opt{border:1.5px solid #E2E2E2;background:#fff;border-radius:10px;padding:14px 16px;text-align:left;font-weight:600;min-height:52px}
+.opt[aria-pressed=true]{border-color:var(--red);background:var(--tint);color:var(--red)}
+.cselect{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid #DDD;border-radius:10px;background:#fff;padding:14px 16px;min-height:56px;font-size:17px;font-weight:600}
+.cselect[aria-expanded=true]{border-color:var(--red)}
+.cselect .car{margin-left:auto;color:var(--red)}
+.cselect .ph-t{color:var(--soft);font-weight:500}
+.fl{font-size:22px;line-height:1}
+.clist{margin-top:8px;border:1.5px solid #E2E2E2;border-radius:10px;padding:8px;background:#fff}
+.clist ul{list-style:none;margin:8px 0 0;padding:0;max-height:360px;overflow-y:auto}
+.lt{font-size:12px;font-weight:800;color:var(--red);padding:10px 8px 4px}
+.crow{width:100%;display:flex;align-items:center;gap:12px;border:0;background:none;padding:10px 8px;min-height:44px;text-align:left;font-size:16px;border-radius:8px}
+.crow:hover{background:var(--tint)}
+.pass{background:#fff;border-radius:16px;box-shadow:var(--sh);overflow:hidden;border:1px solid var(--line)}
+.pass-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:16px 18px}
+.pass-top small{display:block;font-size:11px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.pass-top b{font-size:16px}
+.pass-mid{text-align:center;display:grid;justify-items:center;gap:2px;min-width:96px;position:relative}
+.pass-mid::before{content:"";position:absolute;left:0;right:0;top:11px;border-top:2px dashed var(--tint2)}
+.plane{position:relative;background:#fff;padding:0 6px;color:var(--red);font-size:18px;line-height:22px}
+.pass-mid em{font-style:normal;font-size:12px;font-weight:700;color:var(--red);white-space:nowrap}
+.pass-bot{position:relative;border-top:2px dashed var(--line);background:var(--tint);padding:10px 18px;font-size:12px;color:#B0344F;text-align:center}
+.pass-bot::before,.pass-bot::after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--bg)}
+.pass-bot::before{left:-9px}.pass-bot::after{right:-9px}
+.ftime{text-align:center;margin:10px 0 0;font-size:15px;font-weight:700;color:var(--ink)}
+.ftime small{display:block;font-size:12px;font-weight:500;color:var(--soft)}
+.arrive{background:var(--alt);border-radius:14px;padding:18px;margin-top:16px}
+.arrive h3{font-size:18px}
+.calm{background:var(--tint);border-radius:14px;padding:22px 18px;margin:8px 20px 0}
+.calm h1{font-size:26px}
+.offer{display:grid;gap:2px;margin-top:16px;background:#fff;border-radius:10px;padding:12px 14px;border-left:4px solid var(--red)}
+.offer b{font-size:15px}
+.offer span{font-size:13px;color:var(--muted)}
+</style>
+
+<style>
+/* booking */
+.bkhero{display:block;width:100%;max-width:340px;margin:18px auto 4px}
+.gift{display:flex;align-items:center;gap:14px;background:var(--tint);border:1px solid rgba(242,25,64,.2);border-radius:14px;padding:14px 16px;margin:0 0 16px}
+.gift .gi{flex:none;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center}
+.gift b{display:block;font-size:15px}
+.gift div span{display:block;font-size:13px;color:var(--text)}
+.drs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);margin:16px calc(-1*var(--pad)) 0;padding:4px var(--pad) 8px;scrollbar-width:none}
+.drs::-webkit-scrollbar{display:none}
+.drc{flex:0 0 46%;scroll-snap-align:start;margin:0;background:#fff;border-radius:12px;box-shadow:var(--sh);overflow:hidden}
+.drc img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.drc figcaption{padding:10px 12px 12px}
+.drc b{display:block;font-size:15px}
+.drc span{display:block;font-size:12px;color:var(--red);font-weight:600;line-height:1.35;margin-top:2px}
+.bksteps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.bksteps li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;background:#fff;border-radius:14px;box-shadow:var(--sh);padding:12px 14px}
+.bksteps img{width:84px;height:auto}
+.bksteps small{display:block;font-size:12px;font-weight:700;color:var(--red)}
+.bksteps b{display:block;font-size:15px;line-height:1.3}
+.bksteps span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.4}
+.proc{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0}
+.proc li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding-bottom:14px;position:relative}
+.proc li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--red);margin:6px 0 0 8px;box-shadow:0 0 0 4px var(--tint)}
+.proc li:not(:last-child)::after{content:"";position:absolute;left:13px;top:22px;bottom:-2px;width:2px;background:var(--tint2)}
+.proc b{display:block;font-size:15px}
+.proc span{font-size:14px;color:var(--text)}
+.toggle{display:grid;grid-template-columns:1fr 1fr;background:var(--alt);border-radius:10px;padding:4px;margin-top:20px}
+.toggle button{border:0;background:none;border-radius:8px;min-height:44px;font-weight:700;font-size:14px;color:var(--muted)}
+.toggle button[aria-pressed=true]{background:#fff;color:var(--red);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin-top:16px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 62px;scroll-snap-align:start;border:1.5px solid #E2E2E2;background:#fff;border-radius:10px;padding:8px 0;text-align:center;line-height:1.2}
+.day small{display:block;font-size:11px;color:var(--soft);font-weight:600}
+.day b{font-size:20px}
+.day[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+.day[aria-pressed=true] small{color:#fff}
+.day[disabled]{opacity:.35;cursor:default}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.slot{border:1.5px solid #E2E2E2;background:#fff;border-radius:8px;min-height:44px;font-weight:700;font-size:14px}
+.slot[aria-pressed=true]{border-color:var(--red);background:var(--tint);color:var(--red)}
+.doc{display:flex;gap:12px;align-items:center;margin-top:16px;background:#fff;border-radius:12px;box-shadow:var(--sh);padding:12px}
+.doc .ph{width:52px;height:52px;border-radius:50%;flex:none}
+.doc b{display:block;font-size:15px}
+.doc span{font-size:13px;color:var(--muted)}
+.hold{background:#FFF7E6;border:1px solid #F3D58C;border-radius:12px;padding:14px 16px;font-size:14px;color:#5B4300;margin-top:16px}
+.hold b{display:block;font-size:15px;color:#3D2C00;margin-bottom:4px}
+.segs{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg i{display:block;height:6px;border-radius:99px;background:var(--tint2)}
+.seg.on i{background:var(--red)}
+.seg span{display:block;margin-top:6px;font-size:12px;font-weight:600;color:var(--soft)}
+.seg.cur span{color:var(--red)}
+.hold2{display:flex;align-items:flex-start;gap:12px;margin:0 0 28px}
+.hold2 p{margin:8px 0 0;font-size:14px;line-height:1.45}
+.holdnote{margin:12px 0 28px;font-size:16px;line-height:1.5;color:var(--ink)}
+.hold2 .hi{flex:none;width:28px;height:28px;border-radius:50%;background:#D99A00;color:#fff;font-size:14px;font-weight:900;display:grid;place-items:center}
+.hold2 b{display:block;font-size:16px}
+.hold2 span{font-size:14px}
+.form{display:grid;gap:14px;margin-top:16px}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.form .hint{font-weight:400;font-size:12px;color:var(--soft)}
+.req{margin:0;font-size:12px;color:var(--soft)}
+.upload{border:1.5px dashed #D5D5D5;border-radius:10px;padding:18px;text-align:center;font-size:14px;color:var(--muted)}
+.done{text-align:center;padding:48px 24px}
+.done .ok{width:72px;height:72px;border-radius:50%;background:var(--tint);color:var(--red);display:grid;place-items:center;margin:0 auto 18px;font-size:34px;font-weight:900}
+.done h1{font-size:28px}
+.ctiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.ctile{border:1px solid var(--line);background:#fff;border-radius:12px;box-shadow:var(--sh);padding:14px 12px;text-align:left;min-height:76px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.ctile b{font-size:15px;line-height:1.25}
+.ctile span{font-size:13px;font-weight:700;color:var(--red)}
+.ctile:hover{box-shadow:inset 0 0 0 2px var(--red),var(--sh)}
+.lib{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.35);display:flex;justify-content:center}
+.lframe{width:min(440px,100%);height:100%;background:#fff;display:flex;flex-direction:column}
+.lhead{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.ltabs{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;flex:none}
+.ltabs::-webkit-scrollbar{display:none}
+.ltabs .chip{flex:none;margin:0}
+.lbody{flex:1;overflow-y:auto;padding:8px 16px 24px}
+.lbody h2{font-size:22px}
+.lbar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+.lbar .ghost{padding:14px 12px;font-size:13px;width:auto}
+
+.brand{display:grid;gap:6px}
+.hloc{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:10px;font-weight:600;color:var(--muted);padding-left:1px}
+.hloc svg{flex:none;width:11px;height:11px;fill:var(--red)}
+.hero .circles{margin:0 0 14px;padding-top:0}
+.qbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(440px,100%);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);box-shadow:0 -4px 20px rgba(0,0,0,.08);z-index:25}
+.irows{display:grid;gap:8px;margin-top:14px}
+.icloud{margin-top:20px}
+.icloud .chip{display:inline-flex;align-items:center;gap:6px}
+.cx{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.25);font-size:14px;line-height:1;font-weight:700;margin-right:-4px}
+.irow.ro{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm cn" "tr tr";cursor:default}
+.irows.sel .irow.ro{border:0;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06);border-radius:14px;padding:12px 16px}
+.irow{display:grid;grid-template-columns:24px minmax(0,1fr) auto;grid-template-areas:"ck nm cn" "ck tr tr";gap:4px 10px;align-items:center;text-align:left;border:1.5px solid #E6E6E6;background:#fff;border-radius:12px;padding:10px 12px;min-height:52px}
+.irow.on{border-color:var(--red);background:#FFF6F8}
+.ick{grid-area:ck;width:22px;height:22px;border-radius:6px;border:1.5px solid #CFCFCF;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900}
+.irow.on .ick{background:var(--red);border-color:var(--red)}
+.inm{grid-area:nm;font-weight:600;font-size:15px}
+.icn{grid-area:cn;font-size:13px;font-weight:800;color:var(--red);white-space:nowrap}
+.icn small{font-size:12px;font-weight:500;color:var(--soft)}
+.itr{grid-area:tr;height:4px;border-radius:99px;background:var(--tint);overflow:hidden}
+.itr i{display:block;height:100%;background:var(--red);border-radius:99px}
+.tcards{display:grid;gap:14px;margin-top:16px}
+.igrp{display:grid;gap:10px;margin-top:20px}
+.ig{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.ig-h{width:100%;border:0;background:none;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto 24px;grid-template-areas:"nm cn ch" "tr tr tr";gap:6px 10px;align-items:center;padding:14px 16px;font:inherit}
+.ig-h .inm{grid-area:nm;font-size:16px;font-weight:600;color:var(--ink)}
+.ig-h .icn{grid-area:cn}
+.ig-h .chev{grid-area:ch;color:var(--red);font-size:20px;font-weight:700;text-align:right}
+.ig-h .itr{grid-area:tr}
+.igtabs{margin-top:20px}
+.itabs .chip{min-height:38px;padding:8px 14px;font-size:14px}
+.igpanel{background:var(--tint);border-radius:16px;padding:16px;margin-top:0}
+.igpanel .itabs{margin:0 -16px 14px;padding:0 16px;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none}
+.igpanel .itabs::-webkit-scrollbar{display:none}
+.igpanel .itabs .chip{flex:none;white-space:nowrap;min-height:34px;padding:6px 12px;font-size:13px}
+.igpanel .chip[aria-pressed="false"]{background:#fff}
+.igstat{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.igstat b{font-size:36px;font-weight:900;color:var(--red);line-height:1;letter-spacing:-.02em}
+.igstat span{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.igpanel .qcard{background:#fff}
+.igintro{margin:0 0 14px;font-size:16px;font-weight:600;line-height:1.4;color:var(--ink)}
+.lq{display:grid;gap:10px;margin-top:20px}
+.lq .qcard{background:var(--alt)}
+.q .lead{color:var(--ink)}
+
+.itabs{margin-top:0}
+.igline{margin:16px 0 12px;font-size:14px;color:var(--text)}
+.igline b{color:var(--red)}
+.ig-b{display:grid;gap:10px}
+.ig-b .linkbtn{justify-self:start;padding:4px 4px 0;font-size:14px}
+.qcard{background:var(--tint);border-radius:12px;padding:14px 14px 10px}
+.qc-q{margin:0;font-size:16px;font-weight:700;line-height:1.4;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qc-f{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
+.qc-f span{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--soft)}
+.qc-f svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+
+.qc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.qc-who{font-size:12px;color:var(--soft)}
+.qcard .linkbtn{padding:0;font-size:14px;white-space:nowrap}
+
+.selimp{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tc{background:#fff;border-radius:12px;box-shadow:var(--sh);overflow:hidden}
+.tmedia{aspect-ratio:16/9}
+.tc .play,.pcmedia .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center}
+.tc .play::after,.pcmedia .play::after{content:"";border-left:14px solid var(--red);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.tcb{padding:14px 16px 16px;display:grid;gap:8px}
+.tcb h4{margin:0;font-size:17px;line-height:1.3;font-weight:800}
+.tcb .who{font-size:13px;color:var(--muted);margin:0}
+.tcb .tags{display:flex;flex-wrap:wrap;gap:5px}
+.tcb .clamp{margin:0;font-size:13px;color:var(--text);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lm{justify-self:start;border:0;background:none;padding:6px 0;color:var(--red);font-weight:800;font-size:14px;min-height:40px}
+.tlist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.tlist li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;font-size:15px;color:var(--text)}
+.tlist .ai{width:40px;height:40px;border-radius:10px;background:var(--tint);color:var(--red);display:grid;place-items:center}
+.tlist svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:16px;padding-bottom:4px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gph{flex:0 0 86%;scroll-snap-align:start;aspect-ratio:16/10;border-radius:12px;background:#e5e5e5;position:relative;margin:0;overflow:hidden}
+.gph img{width:100%;height:100%;object-fit:cover;display:block}
+.gph figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:600;border-radius:6px;padding:3px 8px}
+.yn{background:#fff;border-radius:12px;box-shadow:var(--sh);padding:14px 16px;margin-top:14px}
+.yn p{margin:0 0 10px;font-weight:600;font-size:15px}
+.yn div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.yn .ages{grid-template-columns:1fr 1fr}
+.yn .opt{text-align:center;min-height:46px;padding:10px}
+.result{border-radius:14px;padding:18px;margin-top:18px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;align-items:start}
+.result .ri{grid-row:span 2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px}
+.result.ok .ri{background:#1E9E57}
+.result.warn .ri{background:#D99A00;font-style:italic;font-family:Georgia,serif}
+.result.ok{background:#EAF7EF;border:1px solid #BFE6CD}
+.result.warn{background:#FFF7E6;border:1px solid #F3D58C}
+.result b{font-size:17px}
+.result span{font-size:14px;color:var(--text)}
+.result .gets{grid-column:2;margin-top:8px}
+.result .gets li{font-size:16px}
+.result.warn b,.result.warn span{font-size:19px;font-weight:700;line-height:1.35;color:var(--ink);margin:0}
+.cb-h{margin-top:36px}
+.cb-h+.gift,.intro2 h1+.gift{margin-top:16px}
+.intro2 .lead+.cb-h{margin-top:32px}
+.gets-h{font-size:16px;font-weight:700;margin:20px 0 0}
+.gets+.drs{margin-top:20px}
+.gets{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.gets li{position:relative;padding-left:30px;font-size:16px;line-height:1.5;color:var(--text)}
+.gets li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#EAF7EF;color:#1E9E57;font-size:12px;font-weight:900;display:grid;place-items:center}
+details.more{margin-top:20px;border-bottom:1px solid var(--line)}
+details.more summary{font-size:16px}
+details.more>.tlist,details.more>.safe,details.more>div{margin:4px 0 16px}
+details.hiw{margin-top:20px;border-bottom:1px solid var(--line)}
+details.hiw summary{font-size:16px}
+details.hiw .bksteps{margin:4px 0 16px}
+.offer2{margin-top:14px;background:var(--tint);border-radius:14px;padding:16px}
+.offer2 p{margin:0;font-size:15px;color:var(--text)}
+.drb{display:flex;align-items:center;gap:12px;margin-top:14px}
+.drb img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #fff;box-shadow:var(--sh)}
+.drb b{display:block;font-size:14px}
+.drb span{font-size:12px;color:var(--muted)}
+.pcmedia{aspect-ratio:16/9;border-radius:12px;margin-top:8px}
+.pfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+.pfacts div{background:#fff;box-shadow:var(--sh);border-radius:8px;padding:10px 12px}
+.pfacts dt{font-size:11px;color:var(--red);font-weight:800}
+.pfacts dd{margin:2px 0 0;font-weight:700}
+.mini{font-size:13px;font-weight:800;color:var(--red);margin:18px 0 6px}
+.ptext{margin:0;font-size:15px;color:var(--text)}
+.pq{margin:18px 0 0;background:var(--tint);border-radius:12px;padding:16px}
+.pq blockquote{margin:0;font-size:18px;font-weight:800;line-height:1.3}
+.pq figcaption{margin-top:8px;font-size:12px;color:var(--muted)}
+/* story viewer */
+.viewer{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:flex;justify-content:center}
+.viewer .frame{width:min(440px,100%);height:100%;position:relative}
+.viewer .ph{position:absolute;inset:0}
+.viewer .bars2{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px}
+.viewer .bars2 i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.4)}
+.viewer .bars2 i.on{background:#fff}
+.viewer .cap{position:absolute;left:16px;right:16px;bottom:150px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.viewer .cap q{font-size:22px;font-weight:800;line-height:1.25}
+.viewer .x{position:absolute;top:24px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.4);color:#fff;font-size:22px}
+.viewer .nav{position:absolute;top:60px;bottom:240px;width:40%;border:0;background:none}
+.viewer .nav.l{left:0}.viewer .nav.r{right:0}
+.viewer .vbtn{position:absolute;left:16px;right:16px;bottom:24px}
+</style>
+
+<style>
+/* spacing rhythm: same gaps everywhere */
+.sec{padding:40px var(--pad)}
+.q h2:not(:first-child),.reveal h2:not(:first-child),.sec h2:not(:first-child),.lbody h2:not(:first-child){margin-top:36px}
+.label+h1,.label+h2{margin-top:0!important}
+h1+.lead,h1+.small,h2+.lead,h2+.small,.answer2+.sub{margin-top:12px}
+h1+.irows,h2+.tlist,h2+.gal,h2+.acc,.small+.irows,.small+.acc,.small+.tcards,.lead+.drs,.lead+.bksteps{margin-top:20px}
+.tlist,.gal,.acc,.tcards,.irows,.amen,.nums,.ctiles,.steps,.dots{margin-top:20px}
+.tlist{gap:14px}
+.gal+.small{margin-top:8px}
+.reveal{margin-top:28px;padding-top:28px}
+.yn{margin-top:16px}
+.yn:first-of-type{margin-top:22px}
+.result{margin-top:24px}
+.offer2{margin-top:16px}
+.drs+.bksteps,.bksteps{margin-top:24px}
+.pass+h2{margin-top:36px!important}
+</style>
+<style>
+/* type scale: hero 32 · screen title 26 · section 22 · card title 16 · body 16 · secondary 14 · meta 12 */
+.done h1,.calm h1{font-size:26px}
+.tlist li,.offer2 p,.acca p,.ptext,.answer p,.yn p,.result span,.nexthint,.hold{font-size:16px;line-height:1.5}
+.bksteps b,.gift b,.drc b,.drb b,.tcb h4,.accq,.irow .inm{font-size:16px}
+.result b{font-size:18px}
+.result.ok b,.result.ok span{font-size:19px;font-weight:700;line-height:1.35;color:var(--ink);margin:0}
+.bksteps span,.gift span,.tcb .clamp,.tcb .who,.pass-bot,.form .hint,.req{font-size:14px;line-height:1.45}
+.drc span,.drb span,.ph-lbl{font-size:12px}
+details.faq p,.steps span,.dots li{font-size:16px;line-height:1.5}
+
+/* emphasis: condition picker stands out, the rest reads as content */
+.pick-sec{background:var(--tint)}
+.pick-sec .pickcard{box-shadow:0 12px 32px rgba(242,25,64,.14),0 2px 6px rgba(0,0,0,.05)}
+#s-test,#s-where,#s-safe,#s-faq{background:#FAF7F7}
+#s-test+#s-where,#s-where+#s-faq{border-top:1px solid #EFE7E7}
+.ctile{background:transparent;border:1px solid #E9E1E1;box-shadow:none}
+.ctile b{font-weight:600;color:var(--text)}
+.ctile span{color:var(--soft);font-weight:500}
+.ctile:hover{box-shadow:none;border-color:var(--red)}
+.qc-rl{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.qcard.rep .qc-q{font-weight:600}
+.pmedia{display:grid;gap:8px;margin-top:14px}
+.pmlink{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--tint);color:var(--red);font-weight:700;font-size:15px;text-decoration:none}
+.pmi{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;font-size:12px}
+.qc-q{-webkit-line-clamp:3!important}
+.mstrip{display:flex;gap:10px;overflow-x:auto;margin:14px calc(-1*var(--pad)) 6px;padding:0 var(--pad) 4px;scrollbar-width:none}
+.mstrip::-webkit-scrollbar{display:none}
+.mt{position:relative;flex:none;border-radius:14px;overflow:hidden;background:#222 center/cover;text-decoration:none}
+.mt.ig{width:120px;height:213px}
+.mt.yt{width:240px;height:135px;background:linear-gradient(135deg,#2a2a2a,#555)}
+.mt .mplay{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.9)}
+.mt .mplay::after{content:"";position:absolute;left:17px;top:13px;border-style:solid;border-width:9px 0 9px 14px;border-color:transparent transparent transparent var(--red)}
+.mt .mtl{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:99px}
+.pmedia .pmlink{margin-top:6px}
+</style>
+<script src="data.js"></script>
+<script>
+{
+const AUTISM_TOTAL = 306;
+const TAGS_OLD = [["Improved speech",90],["Better understanding",81],["More social contact",71],["Calmer behaviour",70],["Longer focus",53],["Better eye contact",49],["Greater independence",45],["Fewer meltdowns",41],["Better learning",39],["Wider food range",33],["Better sleep",31],["Better coordination",20],["Fewer repetitive behaviours",18]];
+function CK(){return CASEDATA[st.ck]?st.ck:"au"}
+function T(){return CASEDATA[CK()].tags}
+function CN(){return CASEDATA[CK()].name}
+const CASES={};for(const k in CASEDATA)for(const c of CASEDATA[k].cases){c.k=k;CASES[c.id]=c}
+const TRIED = [["Speech therapy",107],["ABA / behavioural therapy",58],["Occupational therapy",47],["Stem cell therapy elsewhere",31],["Special education",30],["Supplements / biomedical",19],["Medication",16],["Special diet (GFCF)",13],["Sensory integration",9],["Nothing yet",0]];
+const CONDITIONS = [["Autism","au"],["Parkinson's Disease","pd"],["Multiple Sclerosis","ms"],["Post-Stroke Recovery","st"],["Spinal Cord Injury","sc"],["Joints and Arthritis","jo"],["Other conditions","ot"]];
+const IMP_KEYS=["au","ms","pd","jo","sc"];
+function MODE(){const k=CK();return IMP_KEYS.includes(k)?"imp":k==="ot"?"grp":"all"}
+const GROUPS=["Children's brain conditions","Neurological conditions","Autoimmune, pain & fatigue","Heart, kidney, liver & lung conditions","Diabetes","Muscular dystrophy","Vision & hearing","Healthy ageing"];
+function GCOUNT(g){return CASEDATA.ot.cases.filter(c=>c.grp===g).length}
+function TQ(){return T().filter(x=>x[1]>=3)}
+function NSTEPS(){return MODE()==="all"?STEPS-1:STEPS}
+function DSTEP(){return MODE()==="all"?st.step-1:st.step}
+function asTag(c,t){const l=c.tl&&c.tl[t];return l?Object.assign({},c,{q:l[1],qt:l[0]}):c}
+function tagSorted(list,t){const r=c=>{const l=c.tl&&c.tl[t];return l?(l[0]==="Quote"?0:1):2};return list.map((c,i)=>[c,i]).sort((a,b)=>r(a[0])-r(b[0])||a[1]-b[1]).map(x=>x[0])}
+const SEARCHMAP=[["diabet","ot","Diabetes"],["kidney","ot","Heart, kidney, liver & lung conditions"],["liver","ot","Heart, kidney, liver & lung conditions"],["heart","ot","Heart, kidney, liver & lung conditions"],["lung","ot","Heart, kidney, liver & lung conditions"],["copd","ot","Heart, kidney, liver & lung conditions"],["eye","ot","Vision & hearing"],["vision","ot","Vision & hearing"],["retinitis","ot","Vision & hearing"],["hearing","ot","Vision & hearing"],["tinnitus","ot","Vision & hearing"],["cerebral","ot","Children's brain conditions"],["developmental","ot","Children's brain conditions"],["als","ot","Neurological conditions"],["alzheimer","ot","Neurological conditions"],["dementia","ot","Neurological conditions"],["ataxia","ot","Neurological conditions"],["neuropath","ot","Neurological conditions"],["lupus","ot","Autoimmune, pain & fatigue"],["crohn","ot","Autoimmune, pain & fatigue"],["fibromyalgia","ot","Autoimmune, pain & fatigue"],["lyme","ot","Autoimmune, pain & fatigue"],["ageing","ot","Healthy ageing"],["aging","ot","Healthy ageing"],["dystroph","ot","Muscular dystrophy"]];
+const TOP = ["United Kingdom","Israel","Italy","United States","Australia","Germany"];
+const FLIGHT = {"United Kingdom":"2 h 35 min, direct from London","Italy":"1 h 35 min, direct from Rome","Germany":"1 h 55 min, direct from Berlin","France":"2 h 30 min, direct from Paris","Spain":"2 h 55 min, direct from Madrid","Poland":"1 h 40 min, direct from Warsaw","Romania":"1 h 30 min, direct from Bucharest","United States":"10–13 h with one connection","Canada":"10–13 h with one connection","Australia":"about 23–24 h with one connection"};
+const BY_COUNTRY = {"United Kingdom":66,"Israel":35,"Italy":18,"United States":24,"Australia":13,"Germany":8,"Romania":7,"Sweden":5,"Canada":5,"Ireland":4};
+const CTRY = "AF Afghanistan|AL Albania|DZ Algeria|AD Andorra|AO Angola|AR Argentina|AM Armenia|AU Australia|AT Austria|AZ Azerbaijan|BS Bahamas|BH Bahrain|BD Bangladesh|BB Barbados|BY Belarus|BE Belgium|BZ Belize|BJ Benin|BT Bhutan|BO Bolivia|BA Bosnia and Herzegovina|BW Botswana|BR Brazil|BN Brunei|BG Bulgaria|BF Burkina Faso|BI Burundi|KH Cambodia|CM Cameroon|CA Canada|CV Cape Verde|TD Chad|CL Chile|CN China|CO Colombia|CR Costa Rica|HR Croatia|CU Cuba|CY Cyprus|CZ Czech Republic|DK Denmark|DO Dominican Republic|EC Ecuador|EG Egypt|SV El Salvador|EE Estonia|SZ Eswatini|ET Ethiopia|FJ Fiji|FI Finland|FR France|GA Gabon|GE Georgia|DE Germany|GH Ghana|GR Greece|GT Guatemala|GN Guinea|HT Haiti|HN Honduras|HK Hong Kong|HU Hungary|IS Iceland|IN India|ID Indonesia|IQ Iraq|IE Ireland|IL Israel|IT Italy|JM Jamaica|JP Japan|JO Jordan|KZ Kazakhstan|KE Kenya|XK Kosovo|KW Kuwait|KG Kyrgyzstan|LA Laos|LV Latvia|LB Lebanon|LY Libya|LI Liechtenstein|LT Lithuania|LU Luxembourg|MG Madagascar|MW Malawi|MY Malaysia|MV Maldives|ML Mali|MT Malta|MU Mauritius|MX Mexico|MD Moldova|MC Monaco|MN Mongolia|ME Montenegro|MA Morocco|MZ Mozambique|NA Namibia|NP Nepal|NL Netherlands|NZ New Zealand|NI Nicaragua|NE Niger|NG Nigeria|MK North Macedonia|NO Norway|OM Oman|PK Pakistan|PA Panama|PY Paraguay|PE Peru|PH Philippines|PL Poland|PT Portugal|QA Qatar|RO Romania|RW Rwanda|SM San Marino|SA Saudi Arabia|SN Senegal|RS Serbia|SC Seychelles|SG Singapore|SK Slovakia|SI Slovenia|ZA South Africa|KR South Korea|ES Spain|LK Sri Lanka|SE Sweden|CH Switzerland|TW Taiwan|TJ Tajikistan|TZ Tanzania|TH Thailand|TT Trinidad and Tobago|TN Tunisia|TR Turkey|TM Turkmenistan|UG Uganda|UA Ukraine|AE United Arab Emirates|GB United Kingdom|US United States|UY Uruguay|UZ Uzbekistan|VE Venezuela|VN Vietnam|ZM Zambia|ZW Zimbabwe".split("|").map(s=>[s.slice(0,2),s.slice(3)]);
+const COUNTRIES = CTRY.map(c=>c[1]);
+const flag = code => code.replace(/./g,ch=>String.fromCodePoint(127397+ch.charCodeAt(0)));
+const DRS=[["dr1.jpg","Dr. Karen","MD, Regenerative Specialist"],["dr2.jpg","Dr. Nina","MD, PhD, Regenerative Specialist"],["dr3.jpg","Dr. Alexandra","MD, Regenerative and Intensive Care Specialist"],["dr4.jpg","Dr. Lana","Director of Research and Development"]];
+const CIRC=["Improved speech","Pain relief","Better walking","Calmer behaviour","More energy","Better sleep","Longer focus","Better balance"];
+const CONTRA=["Does the patient have cancer now, or have they had cancer in the past?","Does the patient have an acute infection or fever right now?"];
+const QUOTE = "It’s like someone put glasses on her. She sees the world, she’s with us more.";
+const PINFO = [
+ ["How does the treatment go?","<p>Usually 3 to 9 days at our hospital. The doctor decides the exact program; in some cases, exosomes are prescribed for home use.</p>"],
+ ["How much does it cost?","<p>Approximately €7,000 to €25,000*. The final cost depends on the doctor’s recommendation.</p><p class='fn'>*Indicative 2026 prices; they may vary depending on condition severity and required cell quantity.</p>"]
+];
+const WORRIES = [
+ ["Is it safe?","<p>We use only adult mesenchymal stem cells (MSCs) from umbilical cord and placenta. We never use embryonic cells.</p><p>Every batch is tested twice: in our own laboratory, which meets EU GMP Grade A cleanliness standards, and by an independent lab. Side effects are usually mild and temporary, such as a short rise in temperature. Before any procedure, the patient is examined by our doctors.</p>"],
+ ["How does the treatment go?","<p>Day 1 is for arrival and settling in. Then a check-up with specialists to make sure therapy is safe. The main therapy combines donor stem cells with exosomes and other cell products the doctor recommends, plus supportive sessions such as speech therapy.</p><p>Most programs last 3 to 9 days at the hospital. If needed, the doctor may prescribe exosome therapy to continue at home.</p>"],
+ ["How much does it cost?","<p>Programs typically range from €7,000 to €25,000*. The final cost depends on the doctor’s recommendation.</p><p>The price includes procedures, accommodation and three meals a day for the patient and one caregiver, airport transfers, interpreters and 24/7 medical support.</p><p class='fn'>*Prices are indicative and based on 2026 estimates; they may vary depending on condition severity and required cell quantity.</p>"],
+ ["Travel and stay","<p>Our hospital is in Belgrade, Serbia (Europe), 15 minutes from the airport. A driver meets you, and the transfer is included.</p><p>Children with autism stay in rooms adapted for them, with a playroom on site.</p>"],
+ ["Coming with a caregiver","<p>One caregiver stays with the patient in the hospital for the whole program. Their accommodation and meals are included.</p>"]
+];
+
+const ICONS={"car": "<path d=\"M5 17h14M6 17l1.5-5h9L18 17\"/><circle cx=\"8\" cy=\"18\" r=\"1.6\"/><circle cx=\"16\" cy=\"18\" r=\"1.6\"/><path d=\"M9 12l1-3h4l1 3\"/>", "access": "<circle cx=\"11\" cy=\"4.5\" r=\"1.8\"/><path d=\"M11 7v6h5l2 5\"/><path d=\"M8 10a6 6 0 1 0 7 8\"/>", "bed": "<path d=\"M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5\"/><circle cx=\"7\" cy=\"11\" r=\"1.8\"/>", "food": "<path d=\"M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>", "lang": "<path d=\"M4 6h9M8.5 4v2c0 4-2 7-5 8M6 9c1.5 3 4 4.5 6 5\"/><path d=\"M13 20l3.5-8 3.5 8M14.3 17h4.4\"/>", "tree": "<path d=\"M12 21v-5\"/><path d=\"M12 3l-5 7h3l-4 6h12l-4-6h3z\"/>", "lab": "<path d=\"M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3\"/><path d=\"M7.5 15h9\"/>"};
+const AMEN=[["car", "Airport transfer included", "Our driver meets you. 15 minutes to the hospital"], ["access", "Fully accessible hospital", "Wheelchair-friendly: ramps, elevators, adapted rooms and transport"], ["bed", "Stay on site", "The patient and a caregiver stay at the hospital"], ["food", "Restaurant on site", "3 meals a day included, diets respected"], ["clock", "24/7 medical care", "Doctors and nurses on site day and night"], ["lang", "Interpreters included", "French, German, Italian and Russian"], ["tree", "Green campus", "3 hectares, five buildings"], ["lab", "Own laboratory", "Cells prepared and tested on site"]];
+function amen(n){return `<div class="amen">${AMEN.slice(0,n).map(([k,b,s])=>`<div class="am"><span class="ai"><svg viewBox="0 0 24 24">${ICONS[k]}</svg></span><b>${b}</b><span>${s}</span></div>`).join("")}</div>`}
+const SICONS={"cell": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><circle cx=\"7.5\" cy=\"8\" r=\".8\"/><circle cx=\"16.5\" cy=\"15.5\" r=\".8\"/><circle cx=\"16\" cy=\"8.5\" r=\".8\"/>", "test": "<path d=\"M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z\"/><path d=\"M9 12l2 2 4-4\"/>", "steth": "<path d=\"M6 3v5a4 4 0 0 0 8 0V3\"/><path d=\"M10 12v3a5 5 0 0 0 10 0v-2\"/><circle cx=\"20\" cy=\"11\" r=\"2\"/>"};
+const SAFE=[["cell", "Only adult stem cells", "From umbilical cord and placenta. Never embryonic"], ["test", "Tested twice", "In our own lab and by an independent lab"], ["steth", "Every patient examined", "Doctors check safety before any procedure"]];
+function safe(){return `<div class="amen safe">${SAFE.map(([k,b,s])=>`<div class="am"><span class="ai"><svg viewBox="0 0 24 24">${SICONS[k]}</svg></span><b>${b}</b><span>${s}</span></div>`).join("")}</div>`}
+const CAP={"AF":["Kabul",34.53,69.17],"AL":["Tirana",41.33,19.82],"DZ":["Algiers",36.75,3.06],"AD":["Andorra la Vella",42.51,1.52],"AO":["Luanda",-8.84,13.23],"AR":["Buenos Aires",-34.60,-58.38],"AM":["Yerevan",40.18,44.51],"AU":["Sydney",-33.87,151.21],"AT":["Vienna",48.21,16.37],"AZ":["Baku",40.41,49.87],"BS":["Nassau",25.05,-77.35],"BH":["Manama",26.23,50.59],"BD":["Dhaka",23.81,90.41],"BB":["Bridgetown",13.10,-59.62],"BY":["Minsk",53.90,27.57],"BE":["Brussels",50.85,4.35],"BZ":["Belmopan",17.25,-88.77],"BJ":["Porto-Novo",6.50,2.63],"BT":["Thimphu",27.47,89.64],"BO":["La Paz",-16.50,-68.15],"BA":["Sarajevo",43.86,18.41],"BW":["Gaborone",-24.65,25.91],"BR":["Brasília",-15.79,-47.88],"BN":["Bandar Seri Begawan",4.90,114.94],"BG":["Sofia",42.70,23.32],"BF":["Ouagadougou",12.37,-1.52],"BI":["Gitega",-3.43,29.93],"KH":["Phnom Penh",11.56,104.92],"CM":["Yaoundé",3.85,11.50],"CA":["Toronto",43.65,-79.38],"CV":["Praia",14.93,-23.51],"TD":["N'Djamena",12.13,15.06],"CL":["Santiago",-33.45,-70.67],"CN":["Beijing",39.90,116.41],"CO":["Bogotá",4.71,-74.07],"CR":["San José",9.93,-84.08],"HR":["Zagreb",45.81,15.98],"CU":["Havana",23.11,-82.37],"CY":["Nicosia",35.19,33.38],"CZ":["Prague",50.08,14.44],"DK":["Copenhagen",55.68,12.57],"DO":["Santo Domingo",18.49,-69.93],"EC":["Quito",-0.18,-78.47],"EG":["Cairo",30.04,31.24],"SV":["San Salvador",13.69,-89.22],"EE":["Tallinn",59.44,24.75],"SZ":["Mbabane",-26.31,31.14],"ET":["Addis Ababa",9.03,38.74],"FJ":["Suva",-18.14,178.44],"FI":["Helsinki",60.17,24.94],"FR":["Paris",48.86,2.35],"GA":["Libreville",0.42,9.47],"GE":["Tbilisi",41.72,44.79],"DE":["Berlin",52.52,13.40],"GH":["Accra",5.60,-0.19],"GR":["Athens",37.98,23.73],"GT":["Guatemala City",14.63,-90.51],"GN":["Conakry",9.64,-13.58],"HT":["Port-au-Prince",18.59,-72.31],"HN":["Tegucigalpa",14.07,-87.19],"HK":["Hong Kong",22.32,114.17],"HU":["Budapest",47.50,19.04],"IS":["Reykjavik",64.15,-21.94],"IN":["New Delhi",28.61,77.21],"ID":["Jakarta",-6.21,106.85],"IQ":["Baghdad",33.32,44.37],"IE":["Dublin",53.35,-6.26],"IL":["Tel Aviv",32.09,34.78],"IT":["Rome",41.90,12.50],"JM":["Kingston",18.02,-76.80],"JP":["Tokyo",35.68,139.69],"JO":["Amman",31.95,35.93],"KZ":["Astana",51.17,71.45],"KE":["Nairobi",-1.29,36.82],"XK":["Pristina",42.66,21.17],"KW":["Kuwait City",29.38,47.99],"KG":["Bishkek",42.87,74.59],"LA":["Vientiane",17.98,102.63],"LV":["Riga",56.95,24.11],"LB":["Beirut",33.89,35.50],"LY":["Tripoli",32.89,13.19],"LI":["Vaduz",47.14,9.52],"LT":["Vilnius",54.69,25.28],"LU":["Luxembourg",49.61,6.13],"MG":["Antananarivo",-18.88,47.51],"MW":["Lilongwe",-13.96,33.79],"MY":["Kuala Lumpur",3.14,101.69],"MV":["Malé",4.18,73.51],"ML":["Bamako",12.64,-8.00],"MT":["Valletta",35.90,14.51],"MU":["Port Louis",-20.16,57.50],"MX":["Mexico City",19.43,-99.13],"MD":["Chișinău",47.01,28.86],"MC":["Monaco",43.74,7.42],"MN":["Ulaanbaatar",47.89,106.91],"ME":["Podgorica",42.44,19.26],"MA":["Rabat",34.02,-6.83],"MZ":["Maputo",-25.97,32.57],"NA":["Windhoek",-22.56,17.08],"NP":["Kathmandu",27.72,85.32],"NL":["Amsterdam",52.37,4.90],"NZ":["Auckland",-36.85,174.76],"NI":["Managua",12.11,-86.24],"NE":["Niamey",13.51,2.13],"NG":["Lagos",6.52,3.38],"MK":["Skopje",42.00,21.43],"NO":["Oslo",59.91,10.75],"OM":["Muscat",23.59,58.41],"PK":["Islamabad",33.68,73.05],"PA":["Panama City",8.98,-79.52],"PY":["Asunción",-25.26,-57.58],"PE":["Lima",-12.05,-77.04],"PH":["Manila",14.60,120.98],"PL":["Warsaw",52.23,21.01],"PT":["Lisbon",38.72,-9.14],"QA":["Doha",25.29,51.53],"RO":["Bucharest",44.43,26.10],"RW":["Kigali",-1.95,30.06],"SM":["San Marino",43.94,12.45],"SA":["Riyadh",24.71,46.68],"SN":["Dakar",14.72,-17.47],"RS":["Belgrade",44.79,20.45],"SC":["Victoria",-4.62,55.45],"SG":["Singapore",1.35,103.82],"SK":["Bratislava",48.15,17.11],"SI":["Ljubljana",46.06,14.51],"ZA":["Johannesburg",-26.20,28.05],"KR":["Seoul",37.57,126.98],"ES":["Madrid",40.42,-3.70],"LK":["Colombo",6.93,79.86],"SE":["Stockholm",59.33,18.07],"CH":["Zurich",47.38,8.54],"TW":["Taipei",25.03,121.57],"TJ":["Dushanbe",38.56,68.79],"TZ":["Dar es Salaam",-6.79,39.21],"TH":["Bangkok",13.76,100.50],"TT":["Port of Spain",10.65,-61.52],"TN":["Tunis",36.81,10.18],"TR":["Istanbul",41.01,28.98],"TM":["Ashgabat",37.96,58.33],"UG":["Kampala",0.35,32.58],"UA":["Kyiv",50.45,30.52],"AE":["Dubai",25.20,55.27],"GB":["London",51.51,-0.13],"US":["New York",40.71,-74.01],"UY":["Montevideo",-34.90,-56.16],"UZ":["Tashkent",41.30,69.24],"VE":["Caracas",10.48,-66.90],"VN":["Hanoi",21.03,105.85],"ZM":["Lusaka",-15.39,28.32],"ZW":["Harare",-17.83,31.05]};
+const KNOWN={GB:155,FR:150,DE:115,IT:95,ES:175,PL:100,RO:90,US:630,CA:645,AU:1410};
+function flightInfo(code){
+  if(code==="RS") return {t:"",note:"You’re already in Serbia: the hospital is in Belgrade"};
+  const c=CAP[code]; if(!c) return null;
+  const r=x=>x*Math.PI/180, la1=r(c[1]),la2=r(44.82),dl=r(20.29-c[2]);
+  const km=6371*2*Math.asin(Math.sqrt(Math.sin((la2-la1)/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin(dl/2)**2));
+  const far=km>3500;
+  let min=KNOWN[code]||Math.round((km/800*60+30+(far?120:0))/15)*15;
+  const h=Math.floor(min/60),m=min%60,txt=((h?h+" h":"")+(m?" "+m+" min":"")).trim();
+  return {t:"≈ "+txt,note:"From "+c[0]+(far?" · usually with one connection":"")+" · approximate flight time"};
+}
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const st = {yn:[null,null],checked:false,impAll:false,tShown:3,view:"home", step:1, imp:[], tried:[], country:"", worries:[], when:"", showAll:{}, mode:"cal", day:-1, slot:"", cb:{days:"",time:"",ch:""}, search:""};
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+function card(i,tg){
+  const tags = tg ? tg.slice(0,3) : st.imp.length ? st.imp.slice(0,3) : ["Improved speech","Calmer behaviour"];
+  return `<article class="card"><div class="ph"><span class="ph-lbl">VIDEO</span><span class="play"></span></div><div class="cb"><p class="who">Our patient from ${esc(st.country||"Israel")} · 5–7 y.o.</p><q>${QUOTE}</q><div class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div></article>`;
+}
+function storyList(key,total){
+  if(key==="s1"||key==="imp"){
+    const n=Math.min(total,st.showAll[key]||3);
+    let h=`<div class="cards">${Array.from({length:n},()=>card()).join("")}</div>`;
+    if(n<total) h+=`<button class="btn ghost showall" data-more="${key}">Show ${total-n} more stories</button>`;
+    return h;
+  }
+  const all = st.showAll[key];
+  const n = all ? Math.min(total,60) : Math.min(3,total);
+  let h = `<div class="cards">${Array.from({length:n},()=>card()).join("")}</div>`;
+  if(!all && total>3) h += `<button class="btn ghost showall" data-all="${key}">Show ${total-3} more stories</button>`;
+  if(all && total>60) h += `<p class="count-note">Prototype shows 60 of ${total}</p>`;
+  return h;
+}
+function circles(n,withYou){
+  let h = `<div class="circles">`;
+  for(const r of STRIPDATA.slice(0,n)) h += `<button class="circ" data-pc="${r.id}"><i><u style="background-image:url('${r.img}')"></u></i>${esc(r.label)}</button>`;
+  if(withYou) h += `<button class="circ you" data-scroll="p1"><i><u>+</u></i>Your story<br>could be next</button>`;
+  return h + `</div>`;
+}
+function picker(id){
+  return `<div class="pickcard" id="${id}"><span class="qpill">5-min quiz</span><h2>Choose your condition to start</h2><div class="chips">${CONDITIONS.map(([c,k])=>`<button class="chip" ${k?`data-start="${k}"`:`data-startc="${esc(c)}"`}>${esc(c)}</button>`).join("")}</div>
+  <div class="notlisted"><button class="linkbtn" data-notlisted="${id}">My condition isn’t listed</button><div class="searchbox" id="sb-${id}" hidden><input class="field" placeholder="Start typing your condition" data-cond="${id}" list="condlist" autocomplete="off"><div class="nomatch" id="nm-${id}" hidden><b>Can’t find your condition?</b> Our doctors also review rare and complex cases. Describe the situation and we’ll let you know if treatment may be an option.<br><br><button class="btn" data-condgo="${id}">Send my case for review</button></div></div></div></div>`;
+}
+
+function home(){
+  return `<section class="hero">${circles(STRIPDATA.length,true)}<h1>Could stem cell therapy be the right option for you?</h1><div class="answer2"><b>Find out in a few clicks</b></div><p class="sub">11,000+ patients have chosen Swiss Medica. However, our stem cell therapy program is not suitable for everyone. So, could it help you?</p></section>
+  <section class="sec alt pick-sec" id="s-quiz">${picker("p1")}</section>
+  <section class="sec" id="s-test"><p class="label">Testimonials</p><h2>Since 2011, we’ve welcomed 11,000+ patients with different conditions</h2><p class="lead">See the results they reported. Choose a condition to see their stories.</p><div class="ctiles">${LIB.map(([c,n])=>`<button class="ctile" data-lib="${esc(c)}"><b>${esc(c)}</b><span>${n} stories</span></button>`).join("")}</div></section>
+  <section class="sec" id="s-where"><p class="label">Where we are</p><h2>Belgrade, Serbia, in the centre of Europe</h2>${gallery()}<div style="margin-top:16px">${tlist()}</div></section>
+  <section class="sec" id="s-faq"><p class="label">FAQ</p><h2>Quick answers</h2><div style="margin-top:12px">
+   <details class="faq"><summary>How long is the program?</summary><p>Most programs last 3 to 9 days at the hospital, depending on the condition.</p></details>
+   <details class="faq"><summary>How much does it cost?</summary><p>Programs typically range from €7,000 to €35,000*. The final cost depends on the doctor’s recommendation.</p></details>
+   <details class="faq"><summary>Our safety standards</summary>${safe()}</details></div></section>
+  <footer class="dfoot"><p>Stem cell therapy is not a cure. Results vary and depend on many individual factors. Eligibility is decided by our doctors after reviewing each case.</p><p>*Prices are indicative and based on 2026 estimates; they may vary depending on condition severity and required cell quantity.</p>
+  <nav><a href="https://www.startstemcells.com/privacy-policy.html" target="_blank" rel="noopener">Privacy policy</a><a href="https://www.startstemcells.com/term-of-use.html" target="_blank" rel="noopener">Terms of Use</a><a href="https://www.startstemcells.com/non-disclosure-agreement.html" target="_blank" rel="noopener">Non-Disclosure Agreement</a></nav>
+  <p class="copy">© 2026 Swiss Medica. All rights reserved.</p></footer>
+  <div class="sticky"><button class="btn" data-scroll="p1">Start the 5-min quiz</button></div>`;
+}
+
+const STEPS = 5;
+function top(){const q="Is stem cell therapy right for you?";return `<div class="qhead"><div class="qtop"><button class="back" data-back="1" aria-label="Back">←</button><div class="pcol"><div class="prog"><i style="width:${Math.min(100,Math.round(DSTEP()/NSTEPS()*100))}%"></i></div></div><span class="stepn">${st.step>STEPS?"Consultation":DSTEP()+" / "+NSTEPS()}</span></div></div>`}
+function nextBtn(label,ok=true){return `<div class="next"><button class="btn" data-next="1" ${ok?"":"disabled"}>${label}</button></div>`}
+function chips(list,sel,key,withN){return `<div class="chips">${list.map(([t,n])=>`<button class="chip" aria-pressed="${sel.includes(t)}" data-pick="${key}" data-v="${esc(t)}">${esc(t)}${withN&&n?` <span class="n">${n}</span>`:""}</button>`).join("")}</div>`}
+
+function clist(){const q=(st.cq||"").toLowerCase();let last="",h="";for(const [c,n] of CTRY){if(q&&!n.toLowerCase().includes(q))continue;if(!q&&n[0]!==last){last=n[0];h+=`<li class="lt">${last}</li>`}h+=`<li><button class="crow" data-cpick="${esc(n)}"><span class="fl">${flag(c)}</span>${esc(n)}</button></li>`}return h||`<li class="lt">No matches</li>`}
+function tlist(){return `<ul class="tlist"><li><span class="ai"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span>Patients from 70+ countries have traveled to us, and many told us how welcome they felt</li><li><span class="ai"><svg viewBox="0 0 24 24">${ICONS.car}</svg></span>Airport transfer included: 15 minutes from the airport to the hospital</li><li><span class="ai"><svg viewBox="0 0 24 24">${ICONS.bed}</svg></span>On-site accommodation for the patient and one caregiver</li><li><span class="ai"><svg viewBox="0 0 24 24">${ICONS.tree}</svg></span>A supportive setting: green campus, restaurant, 24/7 assistance</li></ul>`}
+function gallery(){return `<div class="gal">${["Our hospital in Belgrade","Reception","Lobby","Patient room","Treatment area","Our medical team","Families stay together"].map((c,i)=>`<figure class="gph"><img src="g${i+1}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join("")}</div><p class="small" style="text-align:center;margin-top:6px">Swipe to see the hospital</p>`}
+function impLead(){return CK()==="au"?"According to Swiss Medica’s internal clinical data, 80% of patients with autism showed improvements, from small shifts to significant ones. Choose the changes you hope to see, and we’ll show you families who reported them.":"Many of our patients reported improvements, from small shifts to significant ones. Choose the changes you hope to see, and we’ll show you patients who reported them."}
+function impRows(){
+  const all=st.impAll, list=all?T():T().slice(0,7), max=T()[0][1];
+  return `<div class="irows">${list.map(([n,c])=>{const on=st.imp.includes(n);return `<button class="irow${on?" on":""}" data-imp="${esc(n)}" aria-pressed="${on}"><span class="ick">${on?"✓":""}</span><span class="inm">${esc(n)}</span><span class="icn">${c} <small>stories</small></span><span class="itr"><i style="width:${Math.round(c/max*100)}%"></i></span></button>`}).join("")}</div>${all?"":`<button class="linkbtn" data-impall="1">Show all ${T().length} improvements</button>`}`;
+}
+function allPanel(list){st.gShown=st.gShown||{};const c=list.length,k=Math.min(c,st.gShown._all||(innerWidth>=900?4:3));
+  return `<div class="igpanel"><p class="igintro">Check stories from patients with cases similar to yours.</p><div class="ig-b">${list.slice(0,k).map(qcard).join("")}${k<c?`<button class="linkbtn" data-gmore="_all">Show more stories</button>`:""}</div></div>`}
+function storyList(){return MODE()==="grp"?CASEDATA.ot.cases.filter(c=>c.grp===st.grp):CASEDATA[CK()].cases}
+function groups(){
+  const sel=TQ().filter(([n])=>st.imp.includes(n));if(!sel.length)return "";
+  if(!st.igTab||!st.imp.includes(st.igTab))st.igTab=sel[0][0];
+  st.gShown=st.gShown||{};const t=st.igTab,list=tagSorted(CASEDATA[CK()].cases.filter(x=>x.tags.includes(t)),t).map(x=>asTag(x,t)),c=list.length,k=Math.min(c,st.gShown[t]||(innerWidth>=900?4:3));
+  return `<div class="igpanel"><p class="igintro">Check stories from patients with cases similar to yours.</p><div class="chips itabs">${sel.map(([n,cn])=>`<button class="chip" data-igtab="${esc(n)}" aria-pressed="${n===t}">${esc(n)} (${cn})</button>`).join("")}</div>
+  <div class="ig-b">${list.slice(0,k).map(qcard).join("")}${k<c?`<button class="linkbtn" data-gmore="${esc(t)}">Show more stories</button>`:""}</div></div>`;
+}
+const FMT={video:['<path d="M8 5.5v13l11-6.5z"/>',"Video"],insta:['<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".9" fill="currentColor" stroke="none"/>',"Instagram"],report:['<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M9.5 12h5M9.5 15.5h5"/>',"Report"],msg:['<path d="M5 5h14v10H9l-4 4z"/>',"Message"]};
+const FMTSETS=[["video","report"],["video","insta"],["msg"],["video","insta","report"],["report"],["msg","insta"]];
+function fmtKeys(c){const f=[];if(c.v.length||c.ig.some(x=>x.k==="video"))f.push("video");if(c.ig.length)f.push("insta");if(c.pdf.length||c.cs)f.push("report");if(!c.v.length&&c.rev==="T")f.push("msg");return f}
+function fmts(c){const f=fmtKeys(c);return f.length?`<div class="qc-f">${f.map(k=>`<span><svg viewBox="0 0 24 24">${FMT[k][0]}</svg>${FMT[k][1]}</span>`).join("")}</div>`:""}
+function cardLine(c){if(c.q)return c.qt==="Quote"?esc(c.q):esc((t=>t.charAt(0).toUpperCase()+t.slice(1))(c.q.replace(/^Reported[^:]*:\s*/,"")));const a=(c.after[0]||c.before);return esc(a.split(/(?<=[.!?])\s/)[0])}
+function whoLine(c){return esc(c.cty)+(c.age?` · ${esc(String(c.age))} y.o.`:"")}
+function qcard(c){return `<article class="qcard${c.qt==="Quote"?"":" rep"}">${fmts(c)}${c.qt==="Reported"?`<p class="qc-rl">${esc((c.q.match(/^(Reported[^:]*):/)||[,"Reported"])[1])}:</p>`:""}<p class="qc-q">${cardLine(c)}</p><div class="qc-row"><span class="qc-who">${whoLine(c)}</span><button class="linkbtn" data-pc="${c.id}">See the case →</button></div></article>`}
+
+function tcard(i){
+  const tags=(st.imp.length?st.imp:["Improved speech","Calmer behaviour"]).slice(0,3);
+  return `<article class="tc"><div class="ph tmedia"><span class="ph-lbl">VIDEO</span><span class="play"></span></div><div class="tcb"><p class="who">Our patient from Israel · 6 y.o. · Autism</p><h4>“${QUOTE}”</h4><div class="tags">${tags.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div><p class="clamp">Before treatment he spoke only a few words and found it hard to stay calm in new places. After the program, his family reported more words, longer focus and fewer meltdowns.</p><button class="lm" data-pc="${i}">Learn more →</button></div></article>`;
+}
+function bar(label,ok,attr){return `<div class="qbar"><button class="btn" ${attr||'data-next="1"'} ${ok?"":"disabled"}>${label}</button></div>`}
+function quiz(){
+  let h = top();
+  if(st.step===1&&MODE()==="grp"){
+    h += `<div class="q"><p class="label">${esc(CN())}: Can stem cell therapy be an option for you?</p><h1>Which best describes the condition?</h1><p class="lead">Choose a group, and we’ll show you stories from patients with similar conditions.</p><div class="chips icloud">${GROUPS.map(g=>`<button class="chip" data-grp="${esc(g)}" aria-pressed="${st.grp===g}">${esc(g)} <span class="n">${GCOUNT(g)}</span></button>`).join("")}</div>
+    <div class="notlisted"><button class="linkbtn" data-notlisted="pg">My condition isn’t listed</button><div class="searchbox" id="sb-pg" hidden><input class="field" placeholder="Start typing your condition" data-cond="pg" list="condlist" autocomplete="off"><div class="nomatch" id="nm-pg" hidden><b>Can’t find your condition?</b> Our doctors also review rare and complex cases. Describe the situation and we’ll let you know if treatment may be an option.<br><br><button class="btn" data-condgo="pg">Send my case for review</button></div></div></div></div>`;
+    h += bar("Continue", !!st.grp);
+  }
+  else if(st.step===1){
+    h += `<div class="q"><p class="label">${esc(CN())}: Can stem cell therapy be an option for you?</p><h1>What would you like to improve?</h1><p class="lead">${impLead()}</p><div class="chips icloud">${TQ().map(([n])=>`<button class="chip" data-imp="${esc(n)}" aria-pressed="${st.imp.includes(n)}">${esc(n)}${st.imp.includes(n)?`<span class="cx" aria-hidden="true">×</span>`:""}</button>`).join("")}</div></div>`;
+    h += bar("Continue", st.imp.length>0);
+  }
+  if(st.step===2&&MODE()!=="imp"){
+    const list=storyList(),n=list.length,cn=CK()==="st"?"after a stroke":"";
+    h += `<div class="q"><p class="label">${esc(CN())}: Can stem cell therapy be an option for you?</p><h1>${n} patients ${cn?cn+" ":""}shared their stories</h1>${MODE()==="grp"?`<p class="lead">${esc(st.grp)}</p>`:""}<div class="igtabs">${allPanel(list)}</div><p class="fn">Patients’ own reports. Every case is different, and results vary.</p></div>`;
+    h += bar("Continue",true);
+  }
+  else if(st.step===2){
+    const sel=T().filter(x=>st.imp.includes(x[0])), total=sel.length?Math.max(...sel.map(x=>x[1])):AUTISM_TOTAL, n=Math.min(total,st.tShown||3);
+    h += `<div class="q"><p class="label">${esc(CN())}: Can stem cell therapy be an option for you?</p><h1>${Math.max(0,...TQ().filter(([n])=>st.imp.includes(n)).map(x=>x[1]))} ${CK()==="au"?"families":"patients"} reported the changes you’re hoping for</h1><div class="igtabs">${groups()}</div><p class="fn">Patients’ own reports. Every case is different, and results vary.</p></div>`;
+    h += bar("Continue",true);
+  }
+  if(st.step===3){
+    h += `<div class="q"><p class="label">${esc(CN())}: Can stem cell therapy be an option for you?</p><h1>Does our treatment program suit you?</h1><div class="pbox">${PINFO.map(([q,a])=>`<div class="pinfo"><h3>${q}</h3>${a}</div>`).join("")}</div></div>` + bar("I understand, continue", true);
+  }
+  if(st.step===4){
+    const cur = CTRY.find(c=>c[1]===st.country);
+    h += `<div class="q"><p class="label">${esc(CN())}: Can stem cell therapy be an option for you?</p><h1>Traveling to Swiss Medica might be easier than you think</h1>${gallery()}${tlist()}
+    <h2>Where are you from?</h2><p class="lead">Optional. Choose your country, and we’ll show you how your trip could look.</p><button class="cselect" data-copen="1" aria-expanded="${!!st.cOpen}" style="margin-top:14px">${cur?`<span class="fl">${flag(cur[0])}</span>${esc(cur[1])}`:`<span class="ph-t">Choose your country</span>`}<span class="car">▾</span></button>${st.cOpen?`<div class="clist"><input class="field" id="cfind" placeholder="Search" autocomplete="off" value="${esc(st.cq||"")}"><ul id="cul">${clist()}</ul></div>`:""}`;
+    if(st.country && !st.cOpen){
+      const fi=flightInfo(cur[0]);
+      h += `<div class="reveal" style="margin:18px 0 0"><div class="pass"><div class="pass-top"><div><small>From</small><b>${flag(cur[0])} ${esc(st.country)}</b></div><div class="pass-mid"><span class="plane">✈</span>${fi&&fi.t?`<em>${esc(fi.t)}</em>`:""}</div><div style="text-align:right"><small>To</small><b>${flag("RS")} Belgrade</b></div></div>${fi?`<div class="pass-bot">${esc(fi.note)}</div>`:""}</div></div>`;
+    }
+    h += `</div>` + bar("Continue", true);
+  }
+  if(st.step===5){
+    const both=!!st.yn[0], flagged=st.yn[0]==="yes";
+    if(st.checked&&both){
+      h += `<div class="q"><p class="label">${esc(CN())}: Can stem cell therapy be an option for you?</p>`;
+      h += `<div class="result ${flagged?"warn":"ok"}"><span class="ri">${flagged?"i":"✓"}</span><b>${flagged?"Stem cell therapy may be an option for you, but you need an individual assessment":"Stem cell therapy may be an option for you"}</b><span>Now our doctor can review your case to find out exactly:</span><ul class="gets"><li>What improvements are possible in your case</li><li>Which treatment program would suit you and how much it costs</li><li>Whether there are any risks and how safe the treatment is in your case</li></ul></div>
+      ${consultResult()}`;
+      h += `</div><div class="qbar"><button class="btn" data-book="1">Choose my time slot</button></div>`;
+    } else {
+    h += `<div class="q"><p class="label">${esc(CN())}: Can stem cell therapy be an option for you?</p><h1>Let’s check for contraindications</h1><div class="yn"><p>${CONTRA[0]}</p><div><button class="opt" aria-pressed="${st.yn[0]==="no"}" data-yn="0" data-v="no">No</button><button class="opt" aria-pressed="${st.yn[0]==="yes"}" data-yn="0" data-v="yes">Yes</button></div></div>`;
+      h += `</div>` + bar("Check",both,'data-check="1"');
+    }
+  }
+  if(st.step===6){ h += intro(); }
+  return h;
+}
+function days(){const out=[];const d=new Date();for(let i=1;i<=14;i++){const x=new Date(d);x.setDate(d.getDate()+i);out.push(x)}return out}
+const SLOTS=["09:00","10:00","11:30","13:00","14:30","16:00"];
+function consultBlock(top){
+  return `${top?`<h1>Online consultation with a doctor</h1>`:`<h2 class="cb-h">Online consultation with a doctor</h2>`}
+  <div class="gift"><span class="gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><div><b>Complimentary for a limited time</b><span>No payment and no obligation to book treatment.</span></div></div>
+  <h3 class="gets-h">During the consultation, the doctor will:</h3>
+  <ul class="gets"><li>Review the patient’s case personally and check eligibility for your specific situation</li><li>Explain whether stem cell therapy may be an option and whether it is safe for the patient</li><li>Outline a possible program, the exact cost and realistic, honest expectations</li><li>Answer all your questions</li></ul>
+  <div class="drs">${DRS.map(([f,n,r])=>`<figure class="drc"><img src="${f}" alt="${n}"><figcaption><b>${n}</b><span>${r}</span></figcaption></figure>`).join("")}</div>
+  <details class="faq hiw"><summary>How does it work?</summary><ol class="bksteps">
+   <li><img src="calendar.png" alt=""><div><small>Step 1</small><b>Choose a time and answer a few questions</b><span>Short questions about the patient’s condition. No documents needed.</span></div></li>
+   <li><img src="folder.png" alt=""><div><small>Step 2</small><b>Our doctor team reviews the case</b><span>We contact you to confirm the time or ask follow-up questions.</span></div></li>
+   <li><img src="doctor.png" alt=""><div><small>Step 3</small><b>About an hour with a doctor</b><span>A video call to discuss the case, a possible program and your questions.</span></div></li>
+  </ol></details>`;
+}
+function consultResult(){
+  return `<h2 class="cb-h">Find out how stem cell therapy may help in your case at a free online consultation</h2>
+  <div class="gift"><span class="gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><div><b>Complimentary for a limited time</b><span>No payment and no obligation to book treatment.</span></div></div>
+  <details class="faq hiw"><summary>How does the online consultation work?</summary><ol class="bksteps">
+   <li><img src="calendar.png" alt=""><div><small>Step 1</small><b>Choose a time slot and answer a few questions</b><span>Short questions about the patient’s condition. No documents needed.</span></div></li>
+   <li><img src="folder.png" alt=""><div><small>Step 2</small><b>Confirmation</b><span>We contact you to confirm the time and ask follow-up questions. Our doctor team reviews the case.</span></div></li>
+   <li><img src="doctor.png" alt=""><div><small>Step 3</small><b>A 1-hour Zoom call with our doctor</b><span>The doctor will explain the possibilities in your case, present the treatment program and its exact cost, and answer all your questions.</span></div></li>
+  </ol></details>
+  <div class="drs" style="margin-top:20px">${DRS.map(([f,n,r])=>`<figure class="drc"><img src="${f}" alt="${n}"><figcaption><b>${n}</b><span>${r}</span></figcaption></figure>`).join("")}</div>`;
+}
+function consultTalk(top=true){
+  const ht="Find out how stem cell therapy may help in your case at a free online consultation";
+  return `${top?`<h1>${ht}</h1>`:`<h2 class="cb-h">${ht}</h2>`}
+  <h3 class="gets-h">During the consultation, the doctor will:</h3>
+  <ul class="gets"><li>Review the patient’s case personally and check eligibility for your specific situation</li><li>Explain whether stem cell therapy may be an option and whether it is safe for the patient</li><li>Outline a possible program, the exact cost and realistic, honest expectations</li><li>Answer all your questions</li></ul>
+  <details class="faq hiw"><summary>How does the online consultation work?</summary><ol class="bksteps">
+   <li><img src="calendar.png" alt=""><div><small>Step 1</small><b>Choose a time slot and answer a few questions</b><span>Short questions about the patient’s condition. No documents needed.</span></div></li>
+   <li><img src="folder.png" alt=""><div><small>Step 2</small><b>Confirmation</b><span>We contact you to confirm the time and ask follow-up questions. Our doctor team reviews the case.</span></div></li>
+   <li><img src="doctor.png" alt=""><div><small>Step 3</small><b>A 1-hour Zoom call with our doctor</b><span>The doctor will explain the possibilities in your case, present the treatment program and its exact cost, and answer all your questions.</span></div></li>
+  </ol></details>
+  <div class="gift" style="margin-top:20px"><span class="gi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><div><b>Complimentary for a limited time</b><span>No payment and no obligation to book treatment.</span></div></div>
+  <div class="drs" style="margin-top:20px">${DRS.map(([f,n,r])=>`<figure class="drc"><img src="${f}" alt="${n}"><figcaption><b>${n}</b><span>${r}</span></figcaption></figure>`).join("")}</div>`;
+}
+function intro(){
+  if(st.cond) return `<div class="q intro2"><p class="label">${esc(st.cond)}</p><h1>Every case is unique. Let a doctor review yours</h1><p class="lead">We don’t have a quick online check for this condition. Our doctors also work with rare and complex cases and can tell you personally whether stem cell therapy may be an option.</p>${consultTalk(false)}</div>
+  <div class="qbar"><button class="btn" data-book="1">Choose my time slot</button></div>`;
+  return `<div class="q intro2">${consultTalk()}</div>
+  <div class="qbar"><button class="btn" data-book="1">Choose my time slot</button></div>`;
+}
+function booking(){
+  const ds = days();
+  let h = `<div class="qtop"><button class="back" data-back="1" aria-label="Back">←</button><div class="prog"><i style="width:100%"></i></div><span class="stepn">Consultation</span></div>
+  <div class="q"><p class="label">Consultation with a doctor</p><h1>Choose a time for your online consultation</h1>
+
+
+
+`;
+  st.mode="cal";
+  if(st.mode==="cal"){
+    h += `    <div class="days">${ds.map((x,i)=>{const we=x.getDay()===0||x.getDay()===6;return `<button class="day" ${we?"disabled":""} aria-pressed="${st.day===i}" data-day="${i}"><small>${x.toLocaleDateString("en-GB",{weekday:"short"})}</small><b>${x.getDate()}</b><small>${x.toLocaleDateString("en-GB",{month:"short"})}</small></button>`}).join("")}</div>`;
+    if(st.day>=0) h += `<p class="small">Times shown in your time zone</p><div class="slots">${SLOTS.map(s=>`<button class="slot" aria-pressed="${st.slot===s}" data-slot="${s}">${s}</button>`).join("")}</div>`;
+    h += `</div><div class="next"><button class="btn" data-go="medical" ${st.slot?"":"disabled"}>Continue</button></div>`;
+  } else {
+    const grp=(k,label,opts)=>`<p style="font-weight:700;margin:18px 0 0">${label}</p><div class="chips" style="margin-top:8px">${opts.map(o=>`<button class="chip" aria-pressed="${st.cb[k]===o}" data-cb="${k}" data-v="${o}">${o}</button>`).join("")}</div>`;
+    h += grp("days","Which days suit you?",["Weekdays","Weekend","Any day"]) + grp("time","What time?",["Morning","Afternoon","Evening"]) + grp("ch","How should we contact you?",["WhatsApp","Phone call","Video call"]);
+    const ok = st.cb.days&&st.cb.time&&st.cb.ch;
+    h += `</div><div class="next"><button class="btn" data-go="medical" ${ok?"":"disabled"}>Continue</button></div>`;
+  }
+  return h;
+}
+function when(){if(st.mode==="cb")return `${st.cb.days.toLowerCase()}, ${st.cb.time.toLowerCase()}, by ${st.cb.ch.toLowerCase()}`;const d=days()[st.day];return `${d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}, ${st.slot}`}
+function segs(n){return `<div class="segs">${["Patient’s details","Contact details"].map((t,i)=>`<div class="seg${i<n?" on":""}${i===n-1?" cur":""}"><i></i><span>${t}</span></div>`).join("")}</div>`}
+function holdBox(){return `<div class="hold hold2"><span class="hi">✓</span><div><b>Your spot is on hold</b><span>${esc(when())}</span><p>We will contact you to confirm your consultation.</p></div></div>`}
+function contact(){
+  return `<div class="qtop"><button class="back" data-go="medical" aria-label="Back">←</button>${segs(2)}</div>
+  <div class="q">${holdBox()}<h1>To confirm your consultation, fill in your contact details</h1><p class="lead">Our manager will contact you to confirm the time. We may also ask a few follow-up questions about the case.</p>
+  <form class="form" id="fContact"><p class="req">* Required</p><label>Name *<input class="field" required autocomplete="name"></label><label>Phone or WhatsApp *<input class="field" type="tel" required autocomplete="tel" placeholder="+44 …"></label><label>Email *<input class="field" type="email" required autocomplete="email"></label><button class="btn" type="submit">Confirm my consultation</button></form></div>`;
+}
+function medical(){
+  return `<div class="qtop"><button class="back" data-go="book" aria-label="Back">←</button>${segs(1)}</div>
+  <div class="q">${holdBox()}<h1>Patient’s details</h1><p class="lead">So the doctor can prepare for your consultation. Only our medical team sees this.</p>
+  <form class="form" id="fMed"><p class="req">* Required</p><label>Patient’s age *<input class="field" required type="number" min="0" max="99" inputmode="numeric"></label>
+  <label>Exact diagnosis * <span class="hint">As written by the doctor, for example: ASD level 2, Asperger syndrome.</span><input class="field" required></label>
+  <label>Tell us about the case <span class="hint">In your own words: other diagnoses, medication, what you have already tried.</span><textarea class="field" rows="4"></textarea></label>
+  <button class="btn" type="submit">Continue</button></form></div>`;
+}
+function done(){
+  return `<div class="done"><div class="ok">✓</div><h1>Thank you. The case is with our doctors.</h1><p class="lead">A medical coordinator will call you within the next few minutes from an international number.</p><p class="lead"><b>Please keep your phone nearby.</b></p><p class="lead">The coordinator will ask about your diagnosis, main symptoms, and how long you’ve been managing your condition, and confirm your time slot.</p><div style="margin-top:24px;display:grid;gap:10px"><button class="btn ghost" data-home="1">See more patient stories</button></div></div>`;
+}
+
+const LIB_OLD=[["Autism",306],["Multiple Sclerosis",81],["Joints and Arthritis",45],["Parkinson's Disease",40],["Spinal Cord Injury",29],["Diabetes",26],["Post-Stroke Recovery",18],["Eye Conditions",17],["Lung Conditions",16],["Muscular Dystrophy",11],["Other conditions",130]];
+const LIB=Object.keys(CASEDATA).map(k=>[CASEDATA[k].name,CASEDATA[k].cases.length,k]);
+const GENTAGS=["Better walking","More energy","Pain relief","Better balance","Clearer thinking","Better sleep"];
+function library(cond){
+  const old=document.querySelector(".lib");if(old)old.remove();
+  const L=document.createElement("div");L.className="lib";let cur=cond,sel=[],shown=6;
+  const draw=()=>{const key=(LIB.find(x=>x[0]===cur)||LIB[0])[2],D=CASEDATA[key];const rows=D.tags;const max=rows.length?rows[0][1]:1;const list=sel.length?D.cases.filter(c=>sel.some(t=>c.tags.includes(t))):D.cases;const n=list.length;const k=Math.min(shown,n);
+    L.innerHTML=`<div class="lframe"><div class="lhead"><button class="back" data-lclose aria-label="Back">←</button><b>Patient stories</b></div>
+    <div class="ltabs">${LIB.map(([c,m])=>`<button class="chip" aria-pressed="${c===cur}" data-lc="${esc(c)}">${esc(c)} <span class="n">${m}</span></button>`).join("")}</div>
+    <div class="lbody"><h2>${D.cases.length} stories · ${esc(cur)}</h2><p class="small">Filter by improvements patients reported</p><div class="irows">${rows.map(([t,c])=>{const on=sel.includes(t);return `<button class="irow${on?" on":""}" data-lt="${esc(t)}" aria-pressed="${on}"><span class="ick">${on?"✓":""}</span><span class="inm">${esc(t)}</span><span class="icn">${c} <small>stories</small></span><span class="itr"><i style="width:${Math.round(c/max*100)}%"></i></span></button>`}).join("")}</div>
+    <div class="cards lq">${list.slice(0,k).map(qcard).join("")}</div>${k<n?`<button class="btn ghost showall" data-lmore>Show more · ${n-k} left</button>`:""}<p class="fn">Patients’ own reports. Every case is different, and results vary.</p></div>
+    <div class="lbar"><button class="btn ghost" data-lclose>← Back to the page</button><button class="btn" data-lcta>Check if you’re a candidate</button></div></div>`;};
+  L.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+    if("lclose" in d){L.remove();document.body.style.overflow="";return}
+    if(d.lc){cur=d.lc;sel=[];shown=6;draw();L.querySelector(".lbody").scrollTop=0;return}
+    if(d.lt){const i=sel.indexOf(d.lt);i<0?sel.push(d.lt):sel.splice(i,1);shown=6;draw();return}
+    if("lmore" in d){const y=L.querySelector(".lbody").scrollTop;shown+=12;draw();L.querySelector(".lbody").scrollTop=y;return}
+    if("lcta" in d){L.remove();document.body.style.overflow="";const key=(LIB.find(x=>x[0]===cur)||LIB[0])[2];startQuiz(key);}
+    if(d.pc!==undefined){pcard(d.pc);return}});
+  draw();document.body.appendChild(L);document.body.style.overflow="hidden";
+}
+function pcard(id){
+  const c=CASES[id];if(!c)return;const inQ=st.view==="quiz"&&st.step===2;
+  const o=document.createElement("div");o.className="lib";
+  const STS={R:"Results reported",E:"Early stage"};
+  const tiles=[...c.ig.map(x=>`<a class="mt ig" href="${esc(x.u)}" target="_blank" rel="noopener" style="${window.IGIMG&&IGIMG[x.u]?`background-image:url('${IGIMG[x.u]}')`:""}"><span class="mplay"></span><span class="mtl">Instagram</span></a>`),
+    ...c.v.map(u=>`<a class="mt yt" href="${esc(u)}" target="_blank" rel="noopener"><span class="mplay"></span><span class="mtl">YouTube</span></a>`)].join("");
+  const media=(tiles?`<div class="mstrip">${tiles}</div>`:"")+c.pdf.map(u=>`<a class="pmlink" href="${esc(u)}" target="_blank" rel="noopener"><span class="pmi">▤</span>Doctor's report (PDF)</a>`).join("");
+  const quote=c.qt==="Quote"?`<figure class="pq"><blockquote>${esc(c.q)}</blockquote><figcaption>${c.qb&&c.qb!=="P"?esc(c.qb)+" of our patient":"Our patient"}</figcaption></figure>`:c.q?`<figure class="pq"><p class="qc-rl">${esc((c.q.match(/^(Reported[^:]*):/)||[,"Reported"])[1])}:</p><blockquote>${cardLine(c)}</blockquote></figure>`:"";
+  o.innerHTML=`<div class="lframe"><div class="lhead"><button class="back" data-x aria-label="Back">←</button><b>Patient story</b></div><div class="lbody">
+  <p class="label">${esc(CASEDATA[c.k].name)} · ${STS[c.st]||""}</p><h2 style="font-size:24px">${esc(c.t)}</h2>
+  ${media?`<div class="pmedia">${media}</div>`:""}
+  ${quote}
+  <dl class="pfacts">${c.age?`<div><dt>Age</dt><dd>${esc(String(c.age))}</dd></div>`:""}${c.cty?`<div><dt>Country</dt><dd>${esc(c.cty)}</dd></div>`:""}<div><dt>Condition</dt><dd>${esc(CASEDATA[c.k].name)}</dd></div>${c.visit?`<div><dt>Courses</dt><dd>${esc(c.visit)}</dd></div>`:""}</dl>
+  ${c.tags.length?`<div class="tags" style="margin-top:14px">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}
+  <p class="mini">Before treatment</p><p class="ptext">${esc(c.before)}</p>
+  ${c.after.length?`<p class="mini">What changed, as reported</p>${c.after.map(x=>`<p class="ptext">${esc(x)}</p>`).join("")}`:""}
+  <p class="fn">Patients' own reports. Every case is different, and results vary. Stem cell therapy is not a cure.</p></div>
+  <div class="lbar" style="grid-template-columns:minmax(0,1fr)">${inQ?`<button class="btn" data-x data-xnext>Continue</button>`:`<button class="btn" data-x>Back</button>`}</div></div>`;
+  o.addEventListener("click",e=>{const x=e.target.closest("[data-x]");if(x){o.remove();document.body.style.overflow=document.querySelector(".lib")?"hidden":"";if(x.hasAttribute("data-xnext")){const n=document.querySelector(".qbar [data-next]");if(n)n.click()}}});
+  document.body.appendChild(o);document.body.style.overflow="hidden";
+}
+function viewer(i){
+  const v=document.createElement("div");v.className="viewer";let k=+i;const N=8;
+  const draw=()=>{v.innerHTML=`<div class="frame"><div class="ph"></div><div class="bars2">${Array.from({length:N},(_,j)=>`<i class="${j<=k?"on":""}"></i>`).join("")}</div><button class="x" aria-label="Close">×</button><button class="nav l" aria-label="Previous"></button><button class="nav r" aria-label="Next"></button><div class="cap"><span class="tag" style="background:#fff">VERTICAL VIDEO · story ${k+1}</span><p style="margin:10px 0 6px;font-size:14px">Our patient from Israel · autism</p><q>${QUOTE}</q></div><div class="vbtn"><button class="btn">Check if you’re a candidate</button><button class="btn ghost vlib" style="margin-top:8px;background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1.5px #fff">See all stories about autism</button></div></div>`;
+    v.querySelector(".x").onclick=()=>v.remove();v.querySelector(".l").onclick=()=>{k=Math.max(0,k-1);draw()};v.querySelector(".r").onclick=()=>{if(k<N-1){k++;draw()}else v.remove()};v.querySelector(".vbtn .btn").onclick=()=>{v.remove();startAutism()};v.querySelector(".vlib").onclick=()=>{v.remove();library("Autism")};};
+  draw();document.body.appendChild(v);
+}
+
+function render(){
+  document.body.dataset.view=st.view;
+  app.innerHTML = st.view==="home"?home():st.view==="quiz"?quiz():st.view==="intro"?`<div class="qtop"><button class="back" data-home="1" aria-label="Back">←</button><div class="prog"><i style="width:100%"></i></div><span class="stepn">Consultation</span></div>${intro()}`:st.view==="book"?booking():st.view==="contact"?contact():st.view==="medical"?medical():done();
+}
+const fitQQ=()=>{const q=document.querySelector(".qq:not(.ok):not(.warn)");if(!q)return;q.style.letterSpacing="0px";const r=document.createRange();r.selectNodeContents(q);const tw=r.getBoundingClientRect().width,W=q.clientWidth,n=q.textContent.length;if(n>1)q.style.letterSpacing=Math.max(0,(W-tw)/(n-1))+"px"};
+new MutationObserver(fitQQ).observe(app,{childList:true});addEventListener("resize",fitQQ);
+function go(view){st.view=view;render();window.scrollTo({top:0})}
+function startQuiz(k,g){st.ck=k||"au";st.imp=[];st.grp=g||"";st.igOpen=null;st.gShown={};st.igTab="";st.yn=[];st.checked=false;st.step=(MODE()==="all"||st.grp)?2:1;go("quiz")}
+function startAutism(){startQuiz("au")}
+
+document.body.insertAdjacentHTML("beforeend",`<datalist id="condlist">${["Diabetes","Eye conditions","Retinitis Pigmentosa","Hearing loss","Tinnitus","Lung conditions","COPD","Kidney disease","Liver disease","Heart disease","Cerebral Palsy","Developmental delay","ALS","Alzheimer's Disease","Dementia","Ataxia","Neuropathy","Lupus","Crohn's Disease","Fibromyalgia","Lyme disease","Muscular Dystrophy","Healthy ageing"].map(c=>`<option value="${c}">`).join("")}</datalist>`);
+
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.start){startQuiz(d.start);return}
+  if(d.startc){st.cond=d.startc;st.prev="intro";go("intro");return}
+  if(d.scroll){document.getElementById(d.scroll).scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(d.notlisted){const sb=$("#sb-"+d.notlisted);sb.hidden=!sb.hidden;if(!sb.hidden)sb.querySelector("input").focus();return}
+  if(d.story){viewer(d.story);return}
+  if(d.igtab){st.igTab=d.igtab;const y=window.scrollY;render();window.scrollTo({top:y});return}
+  if(d.ig){st.igOpen=st.igOpen||{};st.igOpen[d.ig]=!st.igOpen[d.ig];const y=window.scrollY;render();window.scrollTo({top:y});return}
+  if(d.gmore){{const n0=innerWidth>=900?4:3;st.gShown[d.gmore]=(st.gShown[d.gmore]||n0)+n0;}const y=window.scrollY;render();window.scrollTo({top:y});return}
+  if(d.pc!==undefined){pcard(d.pc);return}
+  if(d.imp){const i=st.imp.indexOf(d.imp);i<0?st.imp.push(d.imp):st.imp.splice(i,1);st.igOpen=null;st.gShown={};st.tShown=3;const y=window.scrollY;render();window.scrollTo({top:y});return}
+  if(d.grp){st.grp=st.grp===d.grp?"":d.grp;st.gShown={};const y=window.scrollY;render();window.scrollTo({top:y});return}
+  if(d.impall){st.impAll=true;const y=window.scrollY;render();window.scrollTo({top:y});return}
+  if(d.tmore){st.tShown=(st.tShown||3)+3;const y=window.scrollY;render();window.scrollTo({top:y});return}
+  if(d.yn){st.yn[+d.yn]=d.v;st.checked=false;const y=window.scrollY;render();window.scrollTo({top:y});return}
+  if(d.check){st.checked=true;render();window.scrollTo({top:0});return}
+  if(d.lib){library(d.lib);return}
+  if(d.book){st.prev=st.view;st.day=-1;st.slot="";go("book");return}
+  if(d.home){go("home");return}
+  if(d.back){if(st.view==="book"){go(st.prev==="quiz"?"quiz":st.prev==="intro"?"intro":"home");return}if(st.step===5&&st.checked){st.checked=false;render();window.scrollTo({top:0});return}if(st.step>1&&!(st.step===2&&MODE()==="all")){st.step--;render();window.scrollTo({top:0})}else go("home");return}
+  if(d.next){st.step++;render();window.scrollTo({top:0});return}
+  if(d.more){st.showAll[d.more]=(st.showAll[d.more]||3)+5;const y=window.scrollY;render();window.scrollTo({top:y});return}
+  if(d.all){st.showAll[d.all]=true;const y=window.scrollY;render();window.scrollTo({top:y});return}
+  if(d.pick){const k=d.pick,v=d.v,y=window.scrollY;
+    if(k==="country"){st.country=v}
+    else{const a=st[k];if(k==="tried"&&v==="Nothing yet"){st.tried=a.includes(v)?[]:[v]}else{if(k==="tried")st.tried=st.tried.filter(x=>x!=="Nothing yet");const arr=st[k];const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1)}}
+    st.showAll={};render();window.scrollTo({top:y});return}
+  if(d.when){st.when=d.when;const y=window.scrollY;render();window.scrollTo({top:y});return}
+  if(d.mode){st.mode=d.mode;render();return}
+  if(d.day){st.day=+d.day;st.slot="";const y=window.scrollY;render();window.scrollTo({top:y});return}
+  if(d.slot){st.slot=d.slot;const y=window.scrollY;render();window.scrollTo({top:y});return}
+  if(d.cb){st.cb[d.cb]=d.v;const y=window.scrollY;render();window.scrollTo({top:y});return}
+  if(d.go){go(d.go);return}
+  if(d.condgo){const v=($(`[data-cond="${d.condgo}"]`).value||"").trim();st.cond=v||"Other condition";st.prev="intro";go("intro");return}
+  if(d.copen){st.cOpen=!st.cOpen;render();if(st.cOpen)$("#cfind").focus();return}
+  if(d.cpick){st.country=d.cpick;st.cOpen=false;st.cq="";render();return}
+});
+app.addEventListener("change",e=>{
+
+});
+app.addEventListener("input",e=>{
+  if(e.target.id==="cfind"){st.cq=e.target.value;$("#cul").innerHTML=clist();return}
+  const c=e.target.dataset.cond;if(c){const raw=e.target.value.trim(),hit=[...document.querySelectorAll("#condlist option")].find(o=>o.value.toLowerCase()===raw.toLowerCase());if(hit){const lv=hit.value.toLowerCase(),m=SEARCHMAP.find(([kw])=>lv.includes(kw));if(m){startQuiz(m[1],m[2]);return}st.cond=hit.value;st.prev="intro";go("intro");return}const v=raw.toLowerCase();$("#nm-"+c).hidden=v.length<3||["cerebral","als","alzheimer","lupus","crohn","diabet","copd","dystroph","ataxia","retinitis","autis","sclerosis","parkinson","stroke","spinal","neuropath","arthritis"].some(k=>v.includes(k)||k.includes(v))}
+});
+app.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="fMed")go("contact");if(e.target.id==="fContact")go("done")});
+$("#goHome").onclick=()=>go("home");
+const setHH=()=>{const hd=document.querySelector(".head");if(hd)document.documentElement.style.setProperty("--hh",hd.offsetHeight+"px")};addEventListener("resize",setHH);addEventListener("load",setHH);setTimeout(setHH,300);
+const fitLoc=()=>{const img=document.querySelector(".logo img"),loc=document.querySelector(".hloc");if(!img||!loc)return;loc.style.width="auto";loc.style.fontSize="10px";const W=loc.scrollWidth;img.style.height="auto";img.style.width=W+"px";loc.style.width=W+"px"};
+const lg=document.querySelector(".logo img");lg.complete?fitLoc():lg.addEventListener("load",fitLoc);if(document.fonts)document.fonts.ready.then(fitLoc);
+$("#headBook").onclick=()=>{st.cond="";st.prev="intro";go("intro")};
+const HM=$("#hmenu"),BG=$("#burger");
+BG.onclick=e=>{e.stopPropagation();HM.hidden=!HM.hidden;BG.setAttribute("aria-expanded",!HM.hidden)};
+HM.onclick=e=>{const b=e.target.closest("[data-sec]");if(!b)return;e.stopPropagation();HM.hidden=true;BG.setAttribute("aria-expanded","false");if(st.view!=="home")go("home");requestAnimationFrame(()=>{const t=document.getElementById(b.dataset.sec);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})})};
+document.addEventListener("click",e=>{if(!HM.hidden&&!e.target.closest("#hmenu,#burger")){HM.hidden=true;BG.setAttribute("aria-expanded","false")}});
+render();
+}
+</script>
+
+<style>
+/* ===== Desktop adaptation ===== */
+@media (min-width:900px){
+  body{background:#fff}
+  .proto-note{max-width:none;text-align:center}
+  .phone{max-width:none;box-shadow:none;padding-bottom:110px;--pad:max(32px,calc((100vw - 760px)/2))}
+  body[data-view="home"] .phone{--pad:max(40px,calc((100vw - 1120px)/2))}
+  /* header: always aligned to the wide grid, menu shown inline */
+  .head{padding:14px max(40px,calc((100vw - 1120px)/2))}
+  .burger{display:none}
+  .hmenu,.hmenu[hidden]{display:flex!important;position:static;box-shadow:none;border:0;padding:0;background:none;gap:28px;margin-left:auto;margin-right:28px}
+  .brand{order:1}.hmenu{order:2}.hbtns{order:3}
+  #headBook{background:var(--red);color:#fff;border-radius:8px;padding:10px 18px;min-height:0}
+  #headBook:hover{background:var(--red-ink)}
+  .hmenu button{width:auto;border:0;padding:8px 0;font-size:15px;font-weight:600;color:var(--ink)}
+  .hmenu button:hover{color:var(--red)}
+  .head a,.linkbtn{font-size:15px}
+  /* home */
+  .hero{padding-top:36px;padding-bottom:40px}
+  .hero h1{font-size:52px;line-height:1.08;max-width:820px;margin-top:20px}
+  .answer2 b{font-size:26px}
+  .hero .sub{font-size:17px;max-width:680px}
+  .circles{gap:18px}
+  .circ{flex:0 0 92px;font-size:12px}
+  .circ i{width:88px;height:88px}
+  .sec{padding-top:64px;padding-bottom:64px}
+  .sec h2,.reveal h2{font-size:34px;max-width:820px}
+  .sec .lead{font-size:18px;max-width:720px}
+  .pick-sec{padding-top:48px}
+  .pickcard{padding:32px 32px 28px}
+  .pickcard h2{font-size:28px}
+  .pickcard .chips{gap:10px}
+  .ctiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .gal figure{flex-basis:360px!important}
+  .tlist{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px}
+  #s-faq>div{max-width:820px}
+  .dfoot{padding-bottom:40px}
+  .dfoot>*{max-width:1120px}
+  .sticky{display:none}
+  /* quiz, consultation, booking: centred column */
+  .q{padding-top:40px}
+  .q h1{font-size:38px;line-height:1.12}
+  .qtop{padding-left:var(--pad);padding-right:var(--pad)}
+  .qbar{width:min(760px,100%);border-radius:14px 14px 0 0}
+  .qbar .btn{max-width:420px;margin:0 auto}
+  .drs{overflow:visible;margin-left:0;margin-right:0;padding-left:0;padding-right:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .drc{flex:none}
+  .igpanel .ig-b,.lq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  .igpanel .ig-b .linkbtn{grid-column:1/-1}
+  /* library and patient-story overlays */
+  .lframe{width:min(820px,100%);height:calc(100% - 48px);margin-top:24px;border-radius:16px;overflow:hidden}
+  .lbody{padding:16px 32px 32px}
+  .lbody .mstrip{margin-left:-32px;margin-right:-32px;padding-left:32px;padding-right:32px}
+}
+@media (min-width:1200px){
+  .hero h1{font-size:60px}
+}
+</style>
+</body></html>
