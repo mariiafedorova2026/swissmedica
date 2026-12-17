@@ -1005,6 +1005,8 @@ document.addEventListener("click",e=>{
   (document.getElementById("sm-app")||document.body).appendChild(d);document.body.style.overflow="hidden";
 },true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeVid()});
+/* thank-you page: a page whose address contains "thank-you" (or ?sm=thanks) opens straight on the thank-you screen */
+if(/thank-?you|thanks/i.test(location.pathname+location.search+location.hash)){st.view="done";window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"sm_thank_you_page"})}
 render();
 }
 </script>
