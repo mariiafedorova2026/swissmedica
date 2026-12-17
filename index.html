@@ -965,7 +965,12 @@ function leadData(){
 }
 function sendLead(){
   const d=leadData();window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"sm_lead",condition:d.condition});
+  const L={condition:"Condition",improvements:"Wants to improve",country:"Country",cancer_history:"Cancer now or in the past",patient_age:"Patient's age",diagnosis:"Exact diagnosis",case_details:"About the case",consult_time:"Chosen consultation time",timezone:"Client's time zone",source_page:"Page"};
+  d.comments="Quiz landing lead\n"+Object.keys(L).filter(k=>d[k]).map(k=>L[k]+": "+d[k]).join("\n");
   const f=tildaForm();if(!f){console.warn("SM quiz: no Tilda form on the page, lead not sent",d);return}
+  /* plan B: also put the summary into the form's own comment field, whatever it is called */
+  const cf=[...f.querySelectorAll("textarea,input")].find(el=>/^(comments?|message|textarea|комментари[йи]|сообщение)$/i.test(el.name||""))||f.querySelector("textarea");
+  if(cf&&cf.name!=="comments")cf.value=d.comments;
   for(const k in d){let el=f.querySelector('[name="'+k+'"]');if(!el){el=document.createElement("input");el.type="hidden";el.name=k;f.appendChild(el)}el.value=d[k]}
   const b=f.querySelector('[type="submit"], .t-submit');b?b.click():(f.requestSubmit?f.requestSubmit():f.submit());
 }
