@@ -958,7 +958,7 @@ function leadData(){
   const condName=[(st.ck&&CASEDATA[st.ck]&&CASEDATA[st.ck].name)||"",st.cond||""].filter(Boolean).join(" / ");
   return {Name:name||"",Phone:phone||"",Email:email||"",
     condition:[condName,st.grp||""].filter(Boolean).join(" / "),
-    improvements:(st.imp||[]).join(", "),tried:(st.tried||[]).join(", "),worries:(st.worries||[]).join(", "),country:st.country||"",
+    improvements:(st.imp||[]).join(", "),country:st.country||"",cancer_history:(st.yn&&st.yn[0])||"",
     patient_age:age||"",diagnosis:diag||"",case_details:notes||"",
     consult_time:slotLocal+(slotUtc?" ("+slotUtc+")":""),timezone:tz,
     source_page:location.href};
