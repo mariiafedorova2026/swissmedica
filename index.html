@@ -953,7 +953,8 @@ app.addEventListener("submit",e=>{e.preventDefault();const v=[...e.target.queryS
   if(e.target.id==="fContact"){st.contact=v;sendLead();go("done")}});
 /* lead bridge: copies the answers into a standard Tilda form on the same page (connected to amoCRM by the team) and submits it */
 function tildaForm(){return [...document.querySelectorAll("form.t-form, .t-form form, form[name^='form']")].find(f=>!f.closest("#sm-app"))}
-function hideTildaForm(){const f=tildaForm();const r=f&&(f.closest(".t-rec")||f);if(r)r.style.display="none"}
+/* the Tilda form stays rendered (Tilda may ignore forms hidden with display:none) but is moved off-screen and made invisible */
+function hideTildaForm(){const f=tildaForm();const r=f&&(f.closest(".t-rec")||f);if(r)r.style.cssText="position:absolute!important;left:-10000px!important;top:0!important;width:600px!important;opacity:0!important;pointer-events:none!important;display:block!important"}
 function leadData(){
   const [name,phone,email]=st.contact||[];const [age,diag,notes]=st.med||[];
   let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
@@ -974,9 +975,18 @@ function sendLead(){
   d.comments="Quiz landing lead\n"+Object.keys(L).filter(k=>d[k]).map(k=>L[k]+": "+d[k]).join("\n");
   const f=tildaForm();if(!f){console.warn("SM quiz: no Tilda form on the page, lead not sent",d);return}
   /* plan B: also put the summary into the form's own comment field, whatever it is called */
-  const cf=[...f.querySelectorAll("textarea,input")].find(el=>/^(comments?|message|textarea|комментари[йи]|сообщение)$/i.test(el.name||""))||f.querySelector("textarea");
+  const cf=[...f.querySelectorAll("textarea,input")].find(el=>/^(comments?|message|textarea|please_describe_your_problem|комментари[йи]|сообщение)$/i.test(el.name||""))||f.querySelector("textarea");
   if(cf&&cf.name!=="comments")cf.value=d.comments;
-  for(const k in d){let el=f.querySelector('[name="'+k+'"]');if(!el){el=document.createElement("input");el.type="hidden";el.name=k;f.appendChild(el)}el.value=d[k]}
+  const fire=el=>{el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}))};
+  const put=(el,v)=>{if(el){el.value=v;fire(el)}};
+  const byName=n=>[...f.querySelectorAll("input,textarea,select")].find(el=>(el.name||"").toLowerCase()===n.toLowerCase());
+  /* only fields that already exist in the form are filled: unknown fields could be rejected by amoCRM (e.g. list fields like Country) */
+  put(byName("Name"),d.Name);put(byName("Email"),d.Email);
+  const tel=f.querySelector('input[type="tel"]');if(tel)put(tel,d.Phone);
+  if(cf&&cf.name!=="comments")put(cf,d.comments);
+  for(const k in d){if(["Name","Email","Phone","comments"].includes(k))continue;const el=byName(k);if(el&&el!==cf)put(el,d[k])}
+  const ph=byName("Phone");if(ph)ph.value=d.Phone;
+  console.info("SM quiz: submitting Tilda form",f.id);
   const b=f.querySelector('[type="submit"], .t-submit');b?b.click():(f.requestSubmit?f.requestSubmit():f.submit());
 }
 hideTildaForm();setTimeout(hideTildaForm,1500);
