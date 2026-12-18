@@ -957,18 +957,20 @@ function hideTildaForm(){const f=tildaForm();const r=f&&(f.closest(".t-rec")||f)
 function leadData(){
   const [name,phone,email]=st.contact||[];const [age,diag,notes]=st.med||[];
   let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
-  const slotLocal=when(), slotUtc=String(st.slot||"").includes("T")?new Date(st.slot).toISOString().slice(0,16).replace("T"," ")+" UTC":"";
+  const slotLocal=when(), iso=String(st.slot||"").includes("T")?st.slot:"";
+  const fmtTZ=(z)=>{try{return new Date(iso).toLocaleString("en-GB",{timeZone:z,weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
+  const slotBelgrade=iso?fmtTZ("Europe/Belgrade"):"", slotUtc=iso?new Date(iso).toISOString().slice(0,16).replace("T"," ")+" UTC":"";
   const condName=[(st.ck&&CASEDATA[st.ck]&&CASEDATA[st.ck].name)||"",st.cond||""].filter(Boolean).join(" / ");
   return {Name:name||"",Phone:phone||"",Email:email||"",
     condition:[condName,st.grp||""].filter(Boolean).join(" / "),
     improvements:(st.imp||[]).join(", "),country:st.country||"",cancer_history:(st.yn&&st.yn[0])||"",
     patient_age:age||"",diagnosis:diag||"",case_details:notes||"",
-    consult_time:slotLocal+(slotUtc?" ("+slotUtc+")":""),timezone:tz,
+    consult_time_belgrade:slotBelgrade,consult_time:slotLocal+(slotUtc?" ("+slotUtc+")":""),timezone:tz,
     source_page:location.href};
 }
 function sendLead(){
   const d=leadData();window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"sm_lead",condition:d.condition});
-  const L={condition:"Condition",improvements:"Wants to improve",country:"Country",cancer_history:"Cancer now or in the past",patient_age:"Patient's age",diagnosis:"Exact diagnosis",case_details:"About the case",consult_time:"Chosen consultation time",timezone:"Client's time zone",source_page:"Page"};
+  const L={consult_time_belgrade:"CONSULTATION TIME (Belgrade)",condition:"Condition",improvements:"Wants to improve",country:"Country",cancer_history:"Cancer now or in the past",patient_age:"Patient's age",diagnosis:"Exact diagnosis",case_details:"About the case",consult_time:"Time the client sees",timezone:"Client's time zone",source_page:"Page"};
   d.comments="Quiz landing lead\n"+Object.keys(L).filter(k=>d[k]).map(k=>L[k]+": "+d[k]).join("\n");
   const f=tildaForm();if(!f){console.warn("SM quiz: no Tilda form on the page, lead not sent",d);return}
   /* plan B: also put the summary into the form's own comment field, whatever it is called */
