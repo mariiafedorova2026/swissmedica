@@ -55,6 +55,12 @@ jdiv,#jivo-iframe-container,.jivo-iframe-container,[id^="jivo"],.__jivoMobileBut
 .sm-tf .t-input-group.sm-hide{display:none!important}
 .sm-tf .t-input-phonemask__wrap input{border:0!important;box-shadow:none!important}
 .t-form-success-popup{display:none!important}
+
+/* call back */
+.cbk{margin-top:18px;font-size:14px;color:var(--soft)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cbmsg{display:grid;gap:6px;font-size:14px;font-weight:600;margin:16px 0 14px}
+.cbmsg textarea{font-weight:400}
 </style>
 </head><body>
 
@@ -835,6 +841,7 @@ function booking(){
     if(CAL_API&&CAL.state!=="ok"){loadCal();if(CAL.state==="loading"||CAL.state==="idle"){h+=`<p class="lead">Loading available times…</p></div>`;return h}}
     h += `    <div class="days">${ds.map((x,i)=>{const we=live?!liveSlots(i).length:(x.getDay()===0||x.getDay()===6);return `<button class="day" ${we?"disabled":""} aria-pressed="${st.day===i}" data-day="${i}"><small>${x.toLocaleDateString("en-GB",{weekday:"short"})}</small><b>${x.getDate()}</b><small>${x.toLocaleDateString("en-GB",{month:"short"})}</small></button>`}).join("")}</div>`;
     if(st.day>=0) h += `<p class="small">Times shown in your time zone${(()=>{try{return " ("+Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g," ")+")"}catch(e){return ""}})()}</p><div class="slots">${(live?liveSlots(st.day).map(iso=>[iso,hm(iso)]):SLOTS.map(x=>[x,x])).map(([v,l])=>`<button class="slot" aria-pressed="${st.slot===v}" data-slot="${v}">${l}</button>`).join("")}</div>`;
+    h += `<div class="cbk"><span>None of these times work for you?</span> <button class="linkbtn" data-go="callback">Request a call back</button></div>`;
     h += `</div><div class="next"><button class="btn" data-go="medical" ${st.slot?"":"disabled"}>Continue</button></div>`;
   } else {
     const grp=(k,label,opts)=>`<p style="font-weight:700;margin:18px 0 0">${label}</p><div class="chips" style="margin-top:8px">${opts.map(o=>`<button class="chip" aria-pressed="${st.cb[k]===o}" data-cb="${k}" data-v="${o}">${o}</button>`).join("")}</div>`;
@@ -852,6 +859,12 @@ function contact(){
   <div class="q">${holdBox()}<h1>To confirm your consultation, fill in your contact details</h1><p class="lead">Our manager will contact you to confirm the time. We may also ask a few follow-up questions about the case.</p>
   ${smTildaForm()?`<div class="form tfslot" id="tfSlot"></div>`:`<form class="form" id="fContact"><p class="req">* Required</p><label>Name *<input class="field" required autocomplete="name"></label><label>Phone or WhatsApp *<input class="field" type="tel" required autocomplete="tel" placeholder="+44 …"></label><label>Email *<input class="field" type="email" required autocomplete="email"></label><button class="btn" type="submit">Confirm my consultation</button></form>`}</div>`;
 }
+function callback(){
+  return `<div class="qtop"><button class="back" data-go="book" aria-label="Back">←</button><div class="prog"><i style="width:100%"></i></div><span class="stepn">Call back</span></div>
+  <div class="q"><p class="label">Consultation with a doctor</p><h1>Request a call back</h1><p class="lead">Leave your contact details and, if you like, a short message. A medical coordinator will call you to answer your questions and find a convenient time for the consultation.</p>
+  <label class="cbmsg">Message (optional)<textarea class="field" id="cbMsg" rows="3" placeholder="For example: the best time to call, or what you would like to ask">${esc(st.cbMsg||"")}</textarea></label>
+  ${smTildaForm()?`<div class="form tfslot" id="tfSlot"></div>`:`<p class="lead">The form is not available right now. Please use “Talk to a doctor” instead.</p>`}</div>`;
+}
 function medical(){
   return `<div class="qtop"><button class="back" data-go="book" aria-label="Back">←</button>${segs(1)}</div>
   <div class="q">${holdBox()}<h1>Patient’s details</h1><p class="lead">So the doctor can prepare for your consultation. Only our medical team sees this.</p>
@@ -861,6 +874,7 @@ function medical(){
   <button class="btn" type="submit">Continue</button></form></div>`;
 }
 function done(){
+  if(st.doneCb)return `<div class="done"><div class="ok">✓</div><h1>Thank you. We will call you back.</h1><p class="lead">A medical coordinator will call you within the next few minutes from an international number.</p><p class="lead"><b>Please keep your phone nearby.</b></p><p class="lead">The coordinator will answer your questions and help you choose a convenient time for the consultation.</p><div style="margin-top:24px;display:grid;gap:10px"><button class="btn ghost" data-home="1">See more patient stories</button></div></div>`;
   return `<div class="done"><div class="ok">✓</div><h1>Thank you. The case is with our doctors.</h1><p class="lead">A medical coordinator will call you within the next few minutes from an international number.</p><p class="lead"><b>Please keep your phone nearby.</b></p><p class="lead">The coordinator will ask about your diagnosis, main symptoms, and how long you’ve been managing your condition, and confirm your time slot.</p><div style="margin-top:24px;display:grid;gap:10px"><button class="btn ghost" data-home="1">See more patient stories</button></div></div>`;
 }
 
@@ -916,8 +930,8 @@ function viewer(i){
 function render(){
   parkTF();
   document.body.dataset.view=st.view;
-  app.innerHTML = st.view==="home"?home():st.view==="quiz"?quiz():st.view==="intro"?`<div class="qtop"><button class="back" data-home="1" aria-label="Back">←</button><div class="prog"><i style="width:100%"></i></div><span class="stepn">Consultation</span></div>${intro()}`:st.view==="book"?booking():st.view==="contact"?contact():st.view==="medical"?medical():done();
-  if(st.view==="contact")mountTF();
+  app.innerHTML = st.view==="home"?home():st.view==="quiz"?quiz():st.view==="intro"?`<div class="qtop"><button class="back" data-home="1" aria-label="Back">←</button><div class="prog"><i style="width:100%"></i></div><span class="stepn">Consultation</span></div>${intro()}`:st.view==="book"?booking():st.view==="contact"?contact():st.view==="medical"?medical():st.view==="callback"?callback():done();
+  if(st.view==="contact"||st.view==="callback")mountTF();
 }
 const fitQQ=()=>{const q=document.querySelector(".qq:not(.ok):not(.warn)");if(!q)return;q.style.letterSpacing="0px";const r=document.createRange();r.selectNodeContents(q);const tw=r.getBoundingClientRect().width,W=q.clientWidth,n=q.textContent.length;if(n>1)q.style.letterSpacing=Math.max(0,(W-tw)/(n-1))+"px"};
 new MutationObserver(fitQQ).observe(app,{childList:true});addEventListener("resize",fitQQ);
@@ -982,13 +996,16 @@ function hideTildaForm(){const f=smTildaForm();const r=f&&(f.closest(".t-rec")||
 /* real Tilda form inside the contact step: the visitor fills it and clicks its button himself (Tilda ignores scripted submits) */
 function tfRec(){const f=smTildaForm();return f&&(f.closest(".t-rec")||f)}
 function parkTF(){const r=tfRec();if(!r)return;const ar=document.getElementById("allrecords");if(r.closest("#sm-app"))(ar||document.body).appendChild(r);r.classList.remove("sm-tf");hideTildaForm()}
-function leadComments(){const d=leadData();const L={consult_time_belgrade:"CONSULTATION TIME (Belgrade)",condition:"Condition",improvements:"Wants to improve",country:"Country",cancer_history:"Cancer now or in the past",patient_age:"Patient's age",diagnosis:"Exact diagnosis",case_details:"About the case",consult_time:"Time the client sees",timezone:"Client's time zone",source_page:"Page"};
+function leadComments(){const d=leadData();
+  if(st.view==="callback"){const m=(document.getElementById("cbMsg")||{}).value||st.cbMsg||"";
+    const C={condition:"Condition",improvements:"Wants to improve",country:"Country",cancer_history:"Cancer now or in the past",timezone:"Client's time zone",source_page:"Page"};
+    return "Quiz landing lead\nCALL BACK REQUEST (no time slot chosen)"+(m.trim()?"\nMessage: "+m.trim():"")+"\n"+Object.keys(C).filter(k=>d[k]).map(k=>C[k]+": "+d[k]).join("\n")}const L={consult_time_belgrade:"CONSULTATION TIME (Belgrade)",condition:"Condition",improvements:"Wants to improve",country:"Country",cancer_history:"Cancer now or in the past",patient_age:"Patient's age",diagnosis:"Exact diagnosis",case_details:"About the case",consult_time:"Time the client sees",timezone:"Client's time zone",source_page:"Page"};
   return "Quiz landing lead\n"+Object.keys(L).filter(k=>d[k]).map(k=>L[k]+": "+d[k]).join("\n")}
 function tfComment(f){return [...f.querySelectorAll("textarea,input")].find(el=>/^(comments?|message|textarea|please_describe_your_problem|комментари[йи]|сообщение)$/i.test(el.name||""))||f.querySelector("textarea")}
-function tfPrep(){const f=smTildaForm();if(!f)return;const v=n=>{const el=[...f.querySelectorAll("input")].find(i=>(i.name||"").toLowerCase()===n);return el?el.value:""};
+function tfPrep(){const f=smTildaForm();if(!f)return;const cm=document.getElementById("cbMsg");if(cm)st.cbMsg=cm.value;const v=n=>{const el=[...f.querySelectorAll("input")].find(i=>(i.name||"").toLowerCase()===n);return el?el.value:""};
   const tel=f.querySelector('input[type="tel"]');st.contact=[v("name"),v("phone")||(tel?tel.value:""),v("email")];
   const c=tfComment(f);if(c)c.value=leadComments()}
-function tfSuccess(){if(st.view==="done")return;window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"sm_lead"});go("done")}
+function tfSuccess(){if(st.view==="done")return;st.doneCb=st.view==="callback";window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"sm_lead"});go("done")}
 function mountTF(){const slot=document.getElementById("tfSlot"),r=tfRec(),f=smTildaForm();if(!slot||!r||!f)return;
   const ar=document.getElementById("allrecords");if(r.closest("#sm-app"))(ar||document.body).appendChild(r);
   r.classList.add("sm-tf");
@@ -1000,7 +1017,7 @@ function mountTF(){const slot=document.getElementById("tfSlot"),r=tfRec(),f=smTi
   window.__smPlaceFn=place;
   if(window.ResizeObserver){const ro=new ResizeObserver(place);ro.observe(r);ro.observe(slot)}
   const c=tfComment(f);if(c){c.value=leadComments();const g=c.closest(".t-input-group");if(g)g.classList.add("sm-hide")}
-  const b=f.querySelector('[type="submit"], .t-submit');if(b){const t=b.querySelector(".t-submit__text")||b;t.textContent="Confirm my consultation"}
+  const b=f.querySelector('[type="submit"], .t-submit');if(b){const t=b.querySelector(".t-submit__text")||b;t.textContent=st.view==="callback"?"Request a call back":"Confirm my consultation"}
   if(!f.__sm){f.__sm=1;
     f.addEventListener("click",e=>{if(e.target.closest('[type="submit"], .t-submit'))tfPrep()},true);
     f.addEventListener("submit",tfPrep,true);
