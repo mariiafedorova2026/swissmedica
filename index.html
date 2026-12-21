@@ -52,6 +52,8 @@ jdiv,#jivo-iframe-container,.jivo-iframe-container,[id^="jivo"],.__jivoMobileBut
 .tfslot .t-form__submit{width:100%!important;max-width:none!important;float:none!important;display:block!important;padding:0!important;margin:4px 0 0!important}
 .tfslot .t-input-phonemask__wrap{display:flex!important;align-items:center!important}
 .tfslot input.t-input-phonemask{border:0!important;height:46px!important;background:transparent!important;font-family:inherit!important;font-size:16px!important;flex:1!important;min-width:0!important;box-shadow:none!important;outline:0!important}
+.tfslot .t-input-group.sm-hide{display:none!important}
+.tfslot .t-input-phonemask__wrap input{border:0!important;box-shadow:none!important}
 .t-form-success-popup{display:none!important}
 </style>
 </head><body>
@@ -989,7 +991,7 @@ function tfPrep(){const f=tildaForm();if(!f)return;const v=n=>{const el=[...f.qu
 function tfSuccess(){if(st.view==="done")return;window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"sm_lead"});go("done")}
 function mountTF(){const slot=document.getElementById("tfSlot"),r=tfRec(),f=tildaForm();if(!slot||!r||!f)return;
   r.style.cssText="";r.classList.add("sm-tf");slot.appendChild(r);
-  const c=tfComment(f);if(c){c.value=leadComments();const g=c.closest(".t-input-group");if(g)g.style.display="none"}
+  const c=tfComment(f);if(c){c.value=leadComments();const g=c.closest(".t-input-group");if(g)g.classList.add("sm-hide")}
   const b=f.querySelector('[type="submit"], .t-submit');if(b){const t=b.querySelector(".t-submit__text")||b;t.textContent="Confirm my consultation"}
   if(!f.__sm){f.__sm=1;
     f.addEventListener("click",e=>{if(e.target.closest('[type="submit"], .t-submit'))tfPrep()},true);
