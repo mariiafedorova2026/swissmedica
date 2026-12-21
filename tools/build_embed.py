@@ -1,6 +1,6 @@
 import re,json,sys
 SRC='/home/claude/swissmedica/'
-B='https://cdn.jsdelivr.net/gh/mariiafedorova2026/swissmedica@main/'
+B='https://mariiafedorova2026.github.io/swissmedica/'
 s=open(SRC+'index.html').read()
 NAMES=r'(logo\.png|calendar\.png|folder\.png|doctor\.png|plan\.png|drfetyukhina\.jpg|dr\d\.jpg|reel\d+\.jpg|ig/[\w-]+\.jpg)'
 def fix(t):
@@ -33,7 +33,7 @@ open(SRC+'app.js','w').write(emb)
 # embed.js is a tiny loader: browsers keep it for days, so it only fetches app.js with a 10-minute cache-buster
 open(SRC+'embed.js','w').write('''/* Swiss Medica quiz landing loader. The landing itself is app.js. */
 (function(){if(window.__smq)return;var v=Math.floor(Date.now()/600000);window.__smv=v;
-var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/mariiafedorova2026/swissmedica@main/app.js?t='+v;
+var s=document.createElement('script');s.src='https://mariiafedorova2026.github.io/swissmedica/app.js?t='+v;
 (document.head||document.documentElement).appendChild(s);})();
 ''')
 open(SRC+'data.cdn.js','w').write(data)
