@@ -931,6 +931,7 @@ function viewer(i){
 function render(){
   parkTF();
   document.body.dataset.view=st.view;
+  try{trkView()}catch(e){}
   app.innerHTML = st.view==="home"?home():st.view==="quiz"?quiz():st.view==="intro"?`<div class="qtop"><button class="back" data-home="1" aria-label="Back">←</button><div class="prog"><i style="width:100%"></i></div><span class="stepn">Consultation</span></div>${intro()}`:st.view==="book"?booking():st.view==="contact"?contact():st.view==="medical"?medical():st.view==="callback"?callback():done();
   if(st.view==="contact"||st.view==="callback")mountTF();
 }
@@ -988,12 +989,38 @@ app.addEventListener("input",e=>{
   const c=e.target.dataset.cond;if(c){const raw=e.target.value.trim(),hit=[...document.querySelectorAll("#condlist option")].find(o=>o.value.toLowerCase()===raw.toLowerCase());if(hit){const lv=hit.value.toLowerCase(),m=SEARCHMAP.find(([kw])=>lv.includes(kw));if(m){startQuiz(m[1],m[2]);return}st.cond=hit.value;st.prev="intro";go("intro");return}const v=raw.toLowerCase();$("#nm-"+c).hidden=v.length<3||["cerebral","als","alzheimer","lupus","crohn","diabet","copd","dystroph","ataxia","retinitis","autis","sclerosis","parkinson","stroke","spinal","neuropath","arthritis"].some(k=>v.includes(k)||k.includes(v))}
 });
 app.addEventListener("submit",e=>{e.preventDefault();const v=[...e.target.querySelectorAll(".field")].map(x=>x.value.trim());
-  if(e.target.id==="fMed"){st.med=v;go("contact")}
+  if(e.target.id==="fMed"){st.med=v;trk("sm_patient_details_submit");go("contact")}
   if(e.target.id==="fContact"){st.contact=v;sendLead();go("done")}});
 /* lead bridge: copies the answers into a standard Tilda form on the same page (connected to amoCRM by the team) and submits it */
 function smTildaForm(){return [...document.querySelectorAll("form.t-form, .t-form form, form[name^='form']")].find(f=>f.id!=="fMed"&&f.id!=="fContact")}
 /* the Tilda form stays rendered (Tilda may ignore forms hidden with display:none) but is moved off-screen and made invisible */
 function hideTildaForm(){const f=smTildaForm();const r=f&&(f.closest(".t-rec")||f);if(r)r.style.cssText="position:absolute!important;left:-10000px!important;top:0!important;width:600px!important;opacity:0!important;pointer-events:none!important;display:block!important"}
+/* analytics: every event goes to dataLayer (GTM), Yandex Metrica (reachGoal) and GA4 (gtag) if they are on the page */
+function trk(name,p){p=p||{};try{window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:name},p))}catch(e){}
+  try{const k=Object.keys(window).find(x=>/^yaCounter\d+$/.test(x));if(k&&window[k].reachGoal)window[k].reachGoal(name,p);else if(typeof window.ym==="function")window.ym(100004537,"reachGoal",name,p)}catch(e){}
+  try{if(typeof window.gtag==="function")window.gtag("event",name,p)}catch(e){}}
+let __lastView="";
+function trkView(){const key=st.view+(st.view==="quiz"?":"+st.step+(st.checked?"r":""):"");if(key===__lastView)return;__lastView=key;
+  const cond=(st.ck&&CASEDATA[st.ck]&&CASEDATA[st.ck].name)||st.cond||"";
+  if(st.view==="quiz"){if(st.checked)trk("sm_quiz_result",{condition:cond});else if(st.step>1)trk("sm_quiz_step_"+st.step,{condition:cond})}
+  else if(st.view==="medical")trk("sm_patient_details_open",{condition:cond});
+  else if(st.view==="contact")trk("sm_contact_open",{condition:cond});
+  else if(st.view==="intro")trk("sm_talk_screen_open",{condition:cond})}
+document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;
+  if(t.closest("#headBook")){trk("sm_talk_doctor");return}
+  const a=t.closest("a.mt");if(a){trk("sm_video_open",{type:a.classList.contains("yt")?"youtube":"instagram"});return}
+  const sm=t.closest("details.faq > summary");if(sm){const dt=sm.parentElement;if(!dt.open)trk("sm_faq_open",{question:sm.textContent.trim().slice(0,80)});return}
+  const b=t.closest("button");if(!b||!b.closest("#sm-app"))return;const d=b.dataset;
+  if(d.start)trk("sm_quiz_start",{condition:(CASEDATA[d.start]&&CASEDATA[d.start].name)||d.start});
+  else if(d.notlisted)trk("sm_not_listed_open");
+  else if(d.condgo)trk("sm_not_listed_submit");
+  else if(d.book)trk("sm_booking_open",{from:st.view});
+  else if(d.slot)trk("sm_slot_select");
+  else if(d.go==="callback")trk("sm_callback_open",{from:st.view});
+  else if(d.pc!==undefined||d.story)trk("sm_story_open");
+  else if(d.lib)trk("sm_stories_library_open");
+  else if(d.scroll)trk("sm_sticky_quiz_click");
+},true);
 /* real Tilda form inside the contact step: the visitor fills it and clicks its button himself (Tilda ignores scripted submits) */
 function tfRec(){const f=smTildaForm();return f&&(f.closest(".t-rec")||f)}
 function parkTF(){const r=tfRec();if(!r)return;const ar=document.getElementById("allrecords");if(r.closest("#sm-app"))(ar||document.body).appendChild(r);r.classList.remove("sm-tf");hideTildaForm()}
@@ -1006,7 +1033,7 @@ function tfComment(f){return [...f.querySelectorAll("textarea,input")].find(el=>
 function tfPrep(){const f=smTildaForm();if(!f)return;const cm=document.getElementById("cbMsg");if(cm)st.cbMsg=cm.value;const v=n=>{const el=[...f.querySelectorAll("input")].find(i=>(i.name||"").toLowerCase()===n);return el?el.value:""};
   const tel=f.querySelector('input[type="tel"]');st.contact=[v("name"),v("phone")||(tel?tel.value:""),v("email")];
   const c=tfComment(f);if(c){try{c.value=leadComments()}catch(e){}}}
-function tfSuccess(){if(st.view==="done")return;st.doneCb=st.view==="callback";window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"sm_lead"});go("done")}
+function tfSuccess(){if(st.view==="done")return;st.doneCb=st.view==="callback";trk(st.doneCb?"sm_callback_sent":"sm_lead_sent",{condition:(st.ck&&CASEDATA[st.ck]&&CASEDATA[st.ck].name)||st.cond||""});go("done")}
 function mountTF(){const slot=document.getElementById("tfSlot"),r=tfRec(),f=smTildaForm();if(!slot||!r||!f)return;
   const ar=document.getElementById("allrecords");if(r.closest("#sm-app"))(ar||document.body).appendChild(r);
   r.classList.add("sm-tf");
