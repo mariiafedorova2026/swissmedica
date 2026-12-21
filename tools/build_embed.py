@@ -25,7 +25,7 @@ var st=document.createElement('style');st.textContent={json.dumps(css)};h.append
 var root=document.getElementById('sm-app')||(function(){{var d=document.createElement('div');d.id='sm-app';document.body.appendChild(d);return d}})();
 root.innerHTML={json.dumps(html)};
 var d=document.createElement('script');d.src=B+'data.cdn.js?t='+(window.__smv||'');
-d.onload=function(){{var m=document.createElement('script');m.text={json.dumps(js)};document.body.appendChild(m);}};
+d.onload=function(){{var m=document.createElement('script');m.text={json.dumps('(function(){'+chr(10)+js+chr(10)+'})();')};document.body.appendChild(m);}};
 document.body.appendChild(d);
 }})();
 """

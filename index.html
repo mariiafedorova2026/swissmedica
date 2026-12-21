@@ -850,7 +850,7 @@ function holdBox(){return `<div class="hold hold2"><span class="hi">✓</span><d
 function contact(){
   return `<div class="qtop"><button class="back" data-go="medical" aria-label="Back">←</button>${segs(2)}</div>
   <div class="q">${holdBox()}<h1>To confirm your consultation, fill in your contact details</h1><p class="lead">Our manager will contact you to confirm the time. We may also ask a few follow-up questions about the case.</p>
-  ${tildaForm()?`<div class="form tfslot" id="tfSlot"></div>`:`<form class="form" id="fContact"><p class="req">* Required</p><label>Name *<input class="field" required autocomplete="name"></label><label>Phone or WhatsApp *<input class="field" type="tel" required autocomplete="tel" placeholder="+44 …"></label><label>Email *<input class="field" type="email" required autocomplete="email"></label><button class="btn" type="submit">Confirm my consultation</button></form>`}</div>`;
+  ${smTildaForm()?`<div class="form tfslot" id="tfSlot"></div>`:`<form class="form" id="fContact"><p class="req">* Required</p><label>Name *<input class="field" required autocomplete="name"></label><label>Phone or WhatsApp *<input class="field" type="tel" required autocomplete="tel" placeholder="+44 …"></label><label>Email *<input class="field" type="email" required autocomplete="email"></label><button class="btn" type="submit">Confirm my consultation</button></form>`}</div>`;
 }
 function medical(){
   return `<div class="qtop"><button class="back" data-go="book" aria-label="Back">←</button>${segs(1)}</div>
@@ -976,20 +976,20 @@ app.addEventListener("submit",e=>{e.preventDefault();const v=[...e.target.queryS
   if(e.target.id==="fMed"){st.med=v;go("contact")}
   if(e.target.id==="fContact"){st.contact=v;sendLead();go("done")}});
 /* lead bridge: copies the answers into a standard Tilda form on the same page (connected to amoCRM by the team) and submits it */
-function tildaForm(){return [...document.querySelectorAll("form.t-form, .t-form form, form[name^='form']")].find(f=>f.id!=="fMed"&&f.id!=="fContact")}
+function smTildaForm(){return [...document.querySelectorAll("form.t-form, .t-form form, form[name^='form']")].find(f=>f.id!=="fMed"&&f.id!=="fContact")}
 /* the Tilda form stays rendered (Tilda may ignore forms hidden with display:none) but is moved off-screen and made invisible */
-function hideTildaForm(){const f=tildaForm();const r=f&&(f.closest(".t-rec")||f);if(r)r.style.cssText="position:absolute!important;left:-10000px!important;top:0!important;width:600px!important;opacity:0!important;pointer-events:none!important;display:block!important"}
+function hideTildaForm(){const f=smTildaForm();const r=f&&(f.closest(".t-rec")||f);if(r)r.style.cssText="position:absolute!important;left:-10000px!important;top:0!important;width:600px!important;opacity:0!important;pointer-events:none!important;display:block!important"}
 /* real Tilda form inside the contact step: the visitor fills it and clicks its button himself (Tilda ignores scripted submits) */
-function tfRec(){const f=tildaForm();return f&&(f.closest(".t-rec")||f)}
+function tfRec(){const f=smTildaForm();return f&&(f.closest(".t-rec")||f)}
 function parkTF(){const r=tfRec();if(!r)return;const ar=document.getElementById("allrecords");if(r.closest("#sm-app"))(ar||document.body).appendChild(r);r.classList.remove("sm-tf");hideTildaForm()}
 function leadComments(){const d=leadData();const L={consult_time_belgrade:"CONSULTATION TIME (Belgrade)",condition:"Condition",improvements:"Wants to improve",country:"Country",cancer_history:"Cancer now or in the past",patient_age:"Patient's age",diagnosis:"Exact diagnosis",case_details:"About the case",consult_time:"Time the client sees",timezone:"Client's time zone",source_page:"Page"};
   return "Quiz landing lead\n"+Object.keys(L).filter(k=>d[k]).map(k=>L[k]+": "+d[k]).join("\n")}
 function tfComment(f){return [...f.querySelectorAll("textarea,input")].find(el=>/^(comments?|message|textarea|please_describe_your_problem|комментари[йи]|сообщение)$/i.test(el.name||""))||f.querySelector("textarea")}
-function tfPrep(){const f=tildaForm();if(!f)return;const v=n=>{const el=[...f.querySelectorAll("input")].find(i=>(i.name||"").toLowerCase()===n);return el?el.value:""};
+function tfPrep(){const f=smTildaForm();if(!f)return;const v=n=>{const el=[...f.querySelectorAll("input")].find(i=>(i.name||"").toLowerCase()===n);return el?el.value:""};
   const tel=f.querySelector('input[type="tel"]');st.contact=[v("name"),v("phone")||(tel?tel.value:""),v("email")];
   const c=tfComment(f);if(c)c.value=leadComments()}
 function tfSuccess(){if(st.view==="done")return;window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"sm_lead"});go("done")}
-function mountTF(){const slot=document.getElementById("tfSlot"),r=tfRec(),f=tildaForm();if(!slot||!r||!f)return;
+function mountTF(){const slot=document.getElementById("tfSlot"),r=tfRec(),f=smTildaForm();if(!slot||!r||!f)return;
   const ar=document.getElementById("allrecords");if(r.closest("#sm-app"))(ar||document.body).appendChild(r);
   r.classList.add("sm-tf");
   const place=()=>{if(!r.classList.contains("sm-tf")||!document.body.contains(slot))return;const b=slot.getBoundingClientRect();
@@ -1025,7 +1025,7 @@ function sendLead(){
   const d=leadData();window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"sm_lead",condition:d.condition});
   const L={consult_time_belgrade:"CONSULTATION TIME (Belgrade)",condition:"Condition",improvements:"Wants to improve",country:"Country",cancer_history:"Cancer now or in the past",patient_age:"Patient's age",diagnosis:"Exact diagnosis",case_details:"About the case",consult_time:"Time the client sees",timezone:"Client's time zone",source_page:"Page"};
   d.comments="Quiz landing lead\n"+Object.keys(L).filter(k=>d[k]).map(k=>L[k]+": "+d[k]).join("\n");
-  const f=tildaForm();if(!f){console.warn("SM quiz: no Tilda form on the page, lead not sent",d);return}
+  const f=smTildaForm();if(!f){console.warn("SM quiz: no Tilda form on the page, lead not sent",d);return}
   /* plan B: also put the summary into the form's own comment field, whatever it is called */
   const cf=[...f.querySelectorAll("textarea,input")].find(el=>/^(comments?|message|textarea|please_describe_your_problem|комментари[йи]|сообщение)$/i.test(el.name||""))||f.querySelector("textarea");
   if(cf&&cf.name!=="comments")cf.value=d.comments;
