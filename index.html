@@ -58,6 +58,7 @@ jdiv,#jivo-iframe-container,.jivo-iframe-container,[id^="jivo"],.__jivoMobileBut
 
 /* call back */
 .cbk{margin-top:18px;font-size:14px;color:var(--soft)}
+.cbk2{margin-top:10px;text-align:center;font-size:13px}
 .linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--red);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cbmsg{display:grid;gap:6px;font-size:14px;font-weight:600;margin:16px 0 14px}
 .cbmsg textarea{font-weight:400}
@@ -768,7 +769,7 @@ function quiz(){
       h += `<div class="q"><p class="label">${esc(CN())}: Can stem cell therapy be an option for you?</p>`;
       h += `<div class="result ${flagged?"warn":"ok"}"><span class="ri">${flagged?"i":"✓"}</span><b>${flagged?"Stem cell therapy may be an option for you, but you need an individual assessment":"Stem cell therapy may be an option for you"}</b><span>Now our doctor can review your case to find out exactly:</span><ul class="gets"><li>What improvements are possible in your case</li><li>Which treatment program would suit you and how much it costs</li><li>Whether there are any risks and how safe the treatment is in your case</li></ul></div>
       ${consultResult()}`;
-      h += `</div><div class="qbar"><button class="btn" data-book="1">Choose my time slot</button></div>`;
+      h += `</div><div class="qbar"><button class="btn" data-book="1">Choose my time slot</button><div class="cbk cbk2">Have more questions? <button class="linkbtn" data-go="callback">Request a call back</button></div></div>`;
     } else {
     h += `<div class="q"><p class="label">${esc(CN())}: Can stem cell therapy be an option for you?</p><h1>Let’s check for contraindications</h1><div class="yn"><p>${CONTRA[0]}</p><div><button class="opt" aria-pressed="${st.yn[0]==="no"}" data-yn="0" data-v="no">No</button><button class="opt" aria-pressed="${st.yn[0]==="yes"}" data-yn="0" data-v="yes">Yes</button></div></div>`;
       h += `</div>` + bar("Check",both,'data-check="1"');
@@ -823,9 +824,9 @@ function consultTalk(top=true){
 }
 function intro(){
   if(st.cond) return `<div class="q intro2"><p class="label">${esc(st.cond)}</p><h1>Every case is unique. Let a doctor review yours</h1><p class="lead">We don’t have a quick online check for this condition. Our doctors also work with rare and complex cases and can tell you personally whether stem cell therapy may be an option.</p>${consultTalk(false)}</div>
-  <div class="qbar"><button class="btn" data-book="1">Choose my time slot</button></div>`;
+  <div class="qbar"><button class="btn" data-book="1">Choose my time slot</button><div class="cbk cbk2">Have more questions? <button class="linkbtn" data-go="callback">Request a call back</button></div></div>`;
   return `<div class="q intro2">${consultTalk()}</div>
-  <div class="qbar"><button class="btn" data-book="1">Choose my time slot</button></div>`;
+  <div class="qbar"><button class="btn" data-book="1">Choose my time slot</button><div class="cbk cbk2">Have more questions? <button class="linkbtn" data-go="callback">Request a call back</button></div></div>`;
 }
 function booking(){
   const ds = days();
@@ -860,7 +861,7 @@ function contact(){
   ${smTildaForm()?`<div class="form tfslot" id="tfSlot"></div>`:`<form class="form" id="fContact"><p class="req">* Required</p><label>Name *<input class="field" required autocomplete="name"></label><label>Phone or WhatsApp *<input class="field" type="tel" required autocomplete="tel" placeholder="+44 …"></label><label>Email *<input class="field" type="email" required autocomplete="email"></label><button class="btn" type="submit">Confirm my consultation</button></form>`}</div>`;
 }
 function callback(){
-  return `<div class="qtop"><button class="back" data-go="book" aria-label="Back">←</button><div class="prog"><i style="width:100%"></i></div><span class="stepn">Call back</span></div>
+  return `<div class="qtop"><button class="back" data-go="${st.cbFrom||"book"}" aria-label="Back">←</button><div class="prog"><i style="width:100%"></i></div><span class="stepn">Call back</span></div>
   <div class="q"><p class="label">Consultation with a doctor</p><h1>Request a call back</h1><p class="lead">Leave your contact details and, if you like, a short message. A medical coordinator will call you to answer your questions and find a convenient time for the consultation.</p>
   <label class="cbmsg">Message (optional)<textarea class="field" id="cbMsg" rows="3" placeholder="For example: the best time to call, or what you would like to ask">${esc(st.cbMsg||"")}</textarea></label>
   ${smTildaForm()?`<div class="form tfslot" id="tfSlot"></div>`:`<p class="lead">The form is not available right now. Please use “Talk to a doctor” instead.</p>`}</div>`;
@@ -935,7 +936,7 @@ function render(){
 }
 const fitQQ=()=>{const q=document.querySelector(".qq:not(.ok):not(.warn)");if(!q)return;q.style.letterSpacing="0px";const r=document.createRange();r.selectNodeContents(q);const tw=r.getBoundingClientRect().width,W=q.clientWidth,n=q.textContent.length;if(n>1)q.style.letterSpacing=Math.max(0,(W-tw)/(n-1))+"px"};
 new MutationObserver(fitQQ).observe(app,{childList:true});addEventListener("resize",fitQQ);
-function go(view){st.view=view;render();window.scrollTo({top:0})}
+function go(view){if(view==="callback"&&st.view!=="callback")st.cbFrom=st.view;st.view=view;render();window.scrollTo({top:0})}
 function startQuiz(k,g){st.ck=k||"au";st.imp=[];st.grp=g||"";st.igOpen=null;st.gShown={};st.igTab="";st.yn=[];st.checked=false;st.step=(MODE()==="all"||st.grp)?2:1;go("quiz")}
 function startAutism(){startQuiz("au")}
 
@@ -1004,7 +1005,7 @@ function leadComments(){const d=leadData();
 function tfComment(f){return [...f.querySelectorAll("textarea,input")].find(el=>/^(comments?|message|textarea|please_describe_your_problem|комментари[йи]|сообщение)$/i.test(el.name||""))||f.querySelector("textarea")}
 function tfPrep(){const f=smTildaForm();if(!f)return;const cm=document.getElementById("cbMsg");if(cm)st.cbMsg=cm.value;const v=n=>{const el=[...f.querySelectorAll("input")].find(i=>(i.name||"").toLowerCase()===n);return el?el.value:""};
   const tel=f.querySelector('input[type="tel"]');st.contact=[v("name"),v("phone")||(tel?tel.value:""),v("email")];
-  const c=tfComment(f);if(c)c.value=leadComments()}
+  const c=tfComment(f);if(c){try{c.value=leadComments()}catch(e){}}}
 function tfSuccess(){if(st.view==="done")return;st.doneCb=st.view==="callback";window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"sm_lead"});go("done")}
 function mountTF(){const slot=document.getElementById("tfSlot"),r=tfRec(),f=smTildaForm();if(!slot||!r||!f)return;
   const ar=document.getElementById("allrecords");if(r.closest("#sm-app"))(ar||document.body).appendChild(r);
@@ -1016,7 +1017,7 @@ function mountTF(){const slot=document.getElementById("tfSlot"),r=tfRec(),f=smTi
   if(!window.__smPlace){window.__smPlace=1;addEventListener("resize",()=>window.__smPlaceFn&&window.__smPlaceFn())}
   window.__smPlaceFn=place;
   if(window.ResizeObserver){const ro=new ResizeObserver(place);ro.observe(r);ro.observe(slot)}
-  const c=tfComment(f);if(c){c.value=leadComments();const g=c.closest(".t-input-group");if(g)g.classList.add("sm-hide")}
+  const c=tfComment(f);if(c){try{c.value=leadComments()}catch(e){c.value="Quiz landing lead"}const g=c.closest(".t-input-group");if(g)g.classList.add("sm-hide")}
   const b=f.querySelector('[type="submit"], .t-submit');if(b){const t=b.querySelector(".t-submit__text")||b;t.textContent=st.view==="callback"?"Request a call back":"Confirm my consultation"}
   if(!f.__sm){f.__sm=1;
     f.addEventListener("click",e=>{if(e.target.closest('[type="submit"], .t-submit'))tfPrep()},true);
@@ -1027,7 +1028,7 @@ function mountTF(){const slot=document.getElementById("tfSlot"),r=tfRec(),f=smTi
 function leadData(){
   const [name,phone,email]=st.contact||[];const [age,diag,notes]=st.med||[];
   let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
-  const slotLocal=when(), iso=String(st.slot||"").includes("T")?st.slot:"";
+  let slotLocal="";try{slotLocal=st.slot?when():""}catch(e){} const iso=String(st.slot||"").includes("T")?st.slot:"";
   const fmtTZ=(z)=>{try{return new Date(iso).toLocaleString("en-GB",{timeZone:z,weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
   const slotBelgrade=iso?fmtTZ("Europe/Belgrade"):"", slotUtc=iso?new Date(iso).toISOString().slice(0,16).replace("T"," ")+" UTC":"";
   const condName=[(st.ck&&CASEDATA[st.ck]&&CASEDATA[st.ck].name)||"",st.cond||""].filter(Boolean).join(" / ");
