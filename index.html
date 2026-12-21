@@ -35,25 +35,25 @@ h1,h2,h3{margin:0;line-height:1.12;font-weight:900;letter-spacing:-.02em;text-wr
 jdiv,#jivo-iframe-container,.jivo-iframe-container,[id^="jivo"],.__jivoMobileButton{display:none!important}
 
 /* real Tilda form inside the contact step */
-.tfslot .t-rec{padding:0!important;margin:0!important;background:none!important}
-.tfslot .t-container,.tfslot .t-section__container{max-width:none!important;width:auto!important;padding:0!important;margin:0!important}
-.tfslot [class*="t-col"]{width:auto!important;max-width:none!important;margin:0!important;float:none!important;padding:0!important}
-.tfslot .t-section__title,.tfslot .t-section__descr,.tfslot .t-title,.tfslot .t-descr,.tfslot [class*="__title"],.tfslot [class*="__descr"],.tfslot .t-section__topwrapper,.tfslot .t-form__bottom-text{display:none!important}
-.tfslot .t-input-group{margin-bottom:14px!important}
-.tfslot .t-input-title{font-family:inherit!important;font-size:14px!important;font-weight:600!important;color:inherit!important;padding-bottom:6px!important}
-.tfslot .t-input:not([type="hidden"]){width:100%!important;box-sizing:border-box!important;font-family:inherit!important;font-size:16px!important;height:50px!important;border:1.5px solid #DDD!important;border-radius:8px!important;background:#fff!important;color:#111!important}
-.tfslot .t-submit{width:100%!important;height:auto!important;min-height:52px!important;background:var(--red)!important;color:#fff!important;border:0!important;border-radius:8px!important;font-family:inherit!important;font-size:15px!important;font-weight:700!important;box-shadow:none!important}
-.tfslot .t-form__submit{margin-top:6px!important;width:100%!important}
-.tfslot .t-input-error{font-family:inherit!important;font-size:13px!important}
-.tfslot .t-form__errorbox-wrapper{font-family:inherit!important}
-.tfslot .t-form__inputsbox{display:block!important;width:100%!important}
-.tfslot .t-input-group{width:100%!important;max-width:none!important;display:block!important;float:none!important;padding:0!important;margin:0 0 14px!important}
-.tfslot .t-input-block{width:100%!important}
-.tfslot .t-form__submit{width:100%!important;max-width:none!important;float:none!important;display:block!important;padding:0!important;margin:4px 0 0!important}
-.tfslot .t-input-phonemask__wrap{display:flex!important;align-items:center!important}
-.tfslot input.t-input-phonemask{border:0!important;height:46px!important;background:transparent!important;font-family:inherit!important;font-size:16px!important;flex:1!important;min-width:0!important;box-shadow:none!important;outline:0!important}
-.tfslot .t-input-group.sm-hide{display:none!important}
-.tfslot .t-input-phonemask__wrap input{border:0!important;box-shadow:none!important}
+.t-rec.sm-tf{padding:0!important;margin:0!important;background:none!important}
+.sm-tf .t-container,.sm-tf .t-section__container{max-width:none!important;width:auto!important;padding:0!important;margin:0!important}
+.sm-tf [class*="t-col"]{width:auto!important;max-width:none!important;margin:0!important;float:none!important;padding:0!important}
+.sm-tf .t-section__title,.sm-tf .t-section__descr,.sm-tf .t-title,.sm-tf .t-descr,.sm-tf [class*="__title"],.sm-tf [class*="__descr"],.sm-tf .t-section__topwrapper,.sm-tf .t-form__bottom-text{display:none!important}
+.sm-tf .t-input-group{margin-bottom:14px!important}
+.sm-tf .t-input-title{font-family:inherit!important;font-size:14px!important;font-weight:600!important;color:inherit!important;padding-bottom:6px!important}
+.sm-tf .t-input:not([type="hidden"]){width:100%!important;box-sizing:border-box!important;font-family:inherit!important;font-size:16px!important;height:50px!important;border:1.5px solid #DDD!important;border-radius:8px!important;background:#fff!important;color:#111!important}
+.sm-tf .t-submit{width:100%!important;height:auto!important;min-height:52px!important;background:var(--red)!important;color:#fff!important;border:0!important;border-radius:8px!important;font-family:inherit!important;font-size:15px!important;font-weight:700!important;box-shadow:none!important}
+.sm-tf .t-form__submit{margin-top:6px!important;width:100%!important}
+.sm-tf .t-input-error{font-family:inherit!important;font-size:13px!important}
+.sm-tf .t-form__errorbox-wrapper{font-family:inherit!important}
+.sm-tf .t-form__inputsbox{display:block!important;width:100%!important}
+.sm-tf .t-input-group{width:100%!important;max-width:none!important;display:block!important;float:none!important;padding:0!important;margin:0 0 14px!important}
+.sm-tf .t-input-block{width:100%!important}
+.sm-tf .t-form__submit{width:100%!important;max-width:none!important;float:none!important;display:block!important;padding:0!important;margin:4px 0 0!important}
+.sm-tf .t-input-phonemask__wrap{display:flex!important;align-items:center!important}
+.sm-tf input.t-input-phonemask{border:0!important;height:46px!important;background:transparent!important;font-family:inherit!important;font-size:16px!important;flex:1!important;min-width:0!important;box-shadow:none!important;outline:0!important}
+.sm-tf .t-input-group.sm-hide{display:none!important}
+.sm-tf .t-input-phonemask__wrap input{border:0!important;box-shadow:none!important}
 .t-form-success-popup{display:none!important}
 </style>
 </head><body>
@@ -981,7 +981,7 @@ function tildaForm(){return [...document.querySelectorAll("form.t-form, .t-form 
 function hideTildaForm(){const f=tildaForm();const r=f&&(f.closest(".t-rec")||f);if(r)r.style.cssText="position:absolute!important;left:-10000px!important;top:0!important;width:600px!important;opacity:0!important;pointer-events:none!important;display:block!important"}
 /* real Tilda form inside the contact step: the visitor fills it and clicks its button himself (Tilda ignores scripted submits) */
 function tfRec(){const f=tildaForm();return f&&(f.closest(".t-rec")||f)}
-function parkTF(){const r=tfRec();if(r&&r.closest("#sm-app")){document.body.appendChild(r)}hideTildaForm()}
+function parkTF(){const r=tfRec();if(!r)return;const ar=document.getElementById("allrecords");if(r.closest("#sm-app"))(ar||document.body).appendChild(r);r.classList.remove("sm-tf");hideTildaForm()}
 function leadComments(){const d=leadData();const L={consult_time_belgrade:"CONSULTATION TIME (Belgrade)",condition:"Condition",improvements:"Wants to improve",country:"Country",cancer_history:"Cancer now or in the past",patient_age:"Patient's age",diagnosis:"Exact diagnosis",case_details:"About the case",consult_time:"Time the client sees",timezone:"Client's time zone",source_page:"Page"};
   return "Quiz landing lead\n"+Object.keys(L).filter(k=>d[k]).map(k=>L[k]+": "+d[k]).join("\n")}
 function tfComment(f){return [...f.querySelectorAll("textarea,input")].find(el=>/^(comments?|message|textarea|please_describe_your_problem|комментари[йи]|сообщение)$/i.test(el.name||""))||f.querySelector("textarea")}
@@ -990,7 +990,15 @@ function tfPrep(){const f=tildaForm();if(!f)return;const v=n=>{const el=[...f.qu
   const c=tfComment(f);if(c)c.value=leadComments()}
 function tfSuccess(){if(st.view==="done")return;window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"sm_lead"});go("done")}
 function mountTF(){const slot=document.getElementById("tfSlot"),r=tfRec(),f=tildaForm();if(!slot||!r||!f)return;
-  r.style.cssText="";r.classList.add("sm-tf");slot.appendChild(r);
+  const ar=document.getElementById("allrecords");if(r.closest("#sm-app"))(ar||document.body).appendChild(r);
+  r.classList.add("sm-tf");
+  const place=()=>{if(!r.classList.contains("sm-tf")||!document.body.contains(slot))return;const b=slot.getBoundingClientRect();
+    r.style.cssText="position:absolute!important;display:block!important;margin:0!important;padding:0!important;z-index:5!important;left:"+(b.left+scrollX)+"px!important;top:"+(b.top+scrollY)+"px!important;width:"+b.width+"px!important";
+    slot.style.minHeight=r.offsetHeight+"px"};
+  place();requestAnimationFrame(place);setTimeout(place,300);setTimeout(place,1200);
+  if(!window.__smPlace){window.__smPlace=1;addEventListener("resize",()=>window.__smPlaceFn&&window.__smPlaceFn())}
+  window.__smPlaceFn=place;
+  if(window.ResizeObserver){const ro=new ResizeObserver(place);ro.observe(r);ro.observe(slot)}
   const c=tfComment(f);if(c){c.value=leadComments();const g=c.closest(".t-input-group");if(g)g.classList.add("sm-hide")}
   const b=f.querySelector('[type="submit"], .t-submit');if(b){const t=b.querySelector(".t-submit__text")||b;t.textContent="Confirm my consultation"}
   if(!f.__sm){f.__sm=1;
