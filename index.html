@@ -1027,7 +1027,7 @@ function parkTF(){const r=tfRec();if(!r)return;const ar=document.getElementById(
 function leadComments(){const d=leadData();
   if(st.view==="callback"){const m=(document.getElementById("cbMsg")||{}).value||st.cbMsg||"";
     const C={condition:"Condition",improvements:"Wants to improve",country:"Country",cancer_history:"Cancer now or in the past",timezone:"Client's time zone",source_page:"Page"};
-    return "Quiz landing lead\nCALL BACK REQUEST (no time slot chosen)"+(m.trim()?"\nMessage: "+m.trim():"")+"\n"+Object.keys(C).filter(k=>d[k]).map(k=>C[k]+": "+d[k]).join("\n")}const L={consult_time_belgrade:"CONSULTATION TIME (Belgrade)",condition:"Condition",improvements:"Wants to improve",country:"Country",cancer_history:"Cancer now or in the past",patient_age:"Patient's age",diagnosis:"Exact diagnosis",case_details:"About the case",consult_time:"Time the client sees",timezone:"Client's time zone",source_page:"Page"};
+    return "Quiz landing lead\nCALL BACK REQUEST (no time slot chosen)"+(m.trim()?"\nMessage: "+m.trim():"")+"\n"+Object.keys(C).filter(k=>d[k]).map(k=>C[k]+": "+d[k]).join("\n")}const L={consult_time_belgrade:"CONSULTATION TIME (Belgrade)",condition:"Condition",improvements:"Wants to improve",country:"Country",cancer_history:"Cancer now or in the past",patient_age:"Patient's age",diagnosis:"Exact diagnosis",case_details:"About the case",consult_time:"Time the client sees",timezone:"Client's time zone",source_page:"Page",doctors_link:"Which doctor is free"};
   return "Quiz landing lead\n"+Object.keys(L).filter(k=>d[k]).map(k=>L[k]+": "+d[k]).join("\n")}
 function tfComment(f){return [...f.querySelectorAll("textarea,input")].find(el=>/^(comments?|message|textarea|please_describe_your_problem|комментари[йи]|сообщение)$/i.test(el.name||""))||f.querySelector("textarea")}
 function tfPrep(){const f=smTildaForm();if(!f)return;const cm=document.getElementById("cbMsg");if(cm)st.cbMsg=cm.value;const v=n=>{const el=[...f.querySelectorAll("input")].find(i=>(i.name||"").toLowerCase()===n);return el?el.value:""};
@@ -1064,11 +1064,12 @@ function leadData(){
     improvements:(st.imp||[]).join(", "),country:st.country||"",cancer_history:(st.yn&&st.yn[0])||"",
     patient_age:age||"",diagnosis:diag||"",case_details:notes||"",
     consult_time_belgrade:slotBelgrade,consult_time:slotLocal+(slotUtc?" ("+slotUtc+")":""),timezone:tz,
-    source_page:location.href};
+    source_page:location.href,
+    doctors_link:iso?CAL_API+"?view=doctors&key=sm-team-7Q4x&at="+encodeURIComponent(new Date(iso).toISOString()):""};
 }
 function sendLead(){
   const d=leadData();window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"sm_lead",condition:d.condition});
-  const L={consult_time_belgrade:"CONSULTATION TIME (Belgrade)",condition:"Condition",improvements:"Wants to improve",country:"Country",cancer_history:"Cancer now or in the past",patient_age:"Patient's age",diagnosis:"Exact diagnosis",case_details:"About the case",consult_time:"Time the client sees",timezone:"Client's time zone",source_page:"Page"};
+  const L={consult_time_belgrade:"CONSULTATION TIME (Belgrade)",condition:"Condition",improvements:"Wants to improve",country:"Country",cancer_history:"Cancer now or in the past",patient_age:"Patient's age",diagnosis:"Exact diagnosis",case_details:"About the case",consult_time:"Time the client sees",timezone:"Client's time zone",source_page:"Page",doctors_link:"Which doctor is free"};
   d.comments="Quiz landing lead\n"+Object.keys(L).filter(k=>d[k]).map(k=>L[k]+": "+d[k]).join("\n");
   const f=smTildaForm();if(!f){console.warn("SM quiz: no Tilda form on the page, lead not sent",d);return}
   /* plan B: also put the summary into the form's own comment field, whatever it is called */
